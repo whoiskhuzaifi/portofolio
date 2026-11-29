@@ -1,0 +1,184 @@
+import type { Metadata, Viewport } from "next";
+import {
+  Inter,
+  JetBrains_Mono,
+  Playfair_Display,
+  Syne,
+} from "next/font/google";
+import "./globals.css";
+import { SITE_CONFIG, SOCIAL_LINKS } from "@/data/portfolio";
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#FF2020",
+  colorScheme: "dark",
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  title: {
+    default: SITE_CONFIG.title,
+    template: "%s | Utsman Khuzaifi Abdillah",
+  },
+  description: SITE_CONFIG.description,
+  keywords: [
+    "Utsman Khuzaifi Abdillah",
+    "Personal Portfolio",
+    "Universitas Pamulang",
+    "PPKn",
+    "Pendidikan Pancasila dan Kewarganegaraan",
+    "FKIP UNPAM",
+    "Technology Enthusiast",
+    "Cinematic Portfolio",
+    "Next.js Portfolio",
+  ],
+  authors: [{ name: SITE_CONFIG.owner, url: SITE_CONFIG.siteUrl }],
+  creator: SITE_CONFIG.owner,
+  publisher: SITE_CONFIG.owner,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: SITE_CONFIG.siteUrl,
+    siteName: SITE_CONFIG.title,
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    images: [
+      {
+        url: "/assets/khuzaifi.png",
+        alt: "Utsman Khuzaifi Abdillah — Personal Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    creator: "@khuzaifi_zevie",
+    images: ["/assets/khuzaifi.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: [{ url: "/assets/unpam.jpeg", type: "image/jpeg" }],
+    apple: "/assets/unpam.jpeg",
+  },
+  manifest: "/manifest.webmanifest",
+  alternates: {
+    canonical: SITE_CONFIG.siteUrl,
+  },
+  category: "portfolio",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_CONFIG.siteUrl}/#person`,
+      name: SITE_CONFIG.owner,
+      url: SITE_CONFIG.siteUrl,
+      image: `${SITE_CONFIG.siteUrl}/assets/khuzaifi.png`,
+      description: SITE_CONFIG.description,
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "Universitas Pamulang",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Jakarta",
+        addressCountry: "ID",
+      },
+      sameAs: SOCIAL_LINKS.map((s) => s.url),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_CONFIG.siteUrl}/#website`,
+      url: SITE_CONFIG.siteUrl,
+      name: SITE_CONFIG.title,
+      description: SITE_CONFIG.description,
+      publisher: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+      inLanguage: "id-ID",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_CONFIG.siteUrl}/#profilepage`,
+      url: SITE_CONFIG.siteUrl,
+      name: SITE_CONFIG.title,
+      isPartOf: { "@id": `${SITE_CONFIG.siteUrl}/#website` },
+      about: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+      mainEntity: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+    },
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="id"
+      className={`${syne.variable} ${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="LLM-readable portfolio profile"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="bg-[#050505] text-[#F5F5F5] antialiased selection:bg-[#FF2020] selection:text-[#050505]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-[#FF2020] focus:px-4 focus:py-2 focus:font-mono-tech focus:text-xs focus:font-bold focus:text-[#050505]"
+        >
+          Skip to main content
+        </a>
+        {children}
+      </body>
+    </html>
+  );
+}

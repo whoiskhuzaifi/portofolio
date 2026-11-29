@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-syne), "Syne", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+
+  --color-obsidian: #050505;
+  --color-surface: #0d0d0d;
+  --color-crimson: #ff2020;
+  --color-neon-red: #ff3333;
+  --color-dark-red: #650000;
+  --color-ink: #f5f5f5;
+  --color-muted: #888888;
+}
+
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0d0d0d;
+  --red-primary: #ff2020;
+  --red-neon: #ff3333;
+  --red-dark: #650000;
+  --ink-white: #f5f5f5;
+  --ink-muted: #888888;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Hide native cursor only on desktop fine-pointer devices when motion is enabled */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.custom-cursor-ready,
+  html.custom-cursor-ready * {
+    cursor: none !important;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  color: #f5f5f5;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 32, 32, 0.45) #050505;
+}
+
+html::-webkit-scrollbar {
+  width: 5px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff2020, #650000);
+  border-radius: 999px;
+}
+
+::selection {
+  background: #ff2020;
+  color: #050505;
+}
+
+::-moz-selection {
+  background: #ff2020;
+  color: #050505;
+}
+
+:focus-visible {
+  outline: 2px solid #ff3333;
+  outline-offset: 3px;
+}
+
+/* ── Cinematic Ghost Typography (Sarang Architecture DNA + Red Neon) ── */
+.ghost {
+  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(245, 245, 245, 0.45);
+  letter-spacing: -0.01em;
+}
+
+.ghost-red {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1.4px #ff2020;
+  filter: drop-shadow(0 0 18px rgba(255, 32, 32, 0.35));
+}
+
+.font-display {
+  font-family: var(--font-syne), "Syne", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-jetbrains), "JetBrains Mono", monospace;
+}
+
+/* ── Atmospheric Overlays ── */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.045;
+  contain: strict;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 52%,
+    rgba(5, 5, 5, 0.58) 84%,
+    rgba(5, 5, 5, 0.92) 100%
+  );
+}
+
+.bottom-blur {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  pointer-events: none;
+  z-index: 40;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(5, 5, 5, 0.58) 55%,
+    rgba(5, 5, 5, 0.96) 100%
+  );
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to bottom, transparent, black 62%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 62%);
+  transition: opacity 0.25s ease-out;
+}
+
+/* ── Futuristic Moving Grid ── */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(255, 32, 32, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 32, 32, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: cyber-grid-drift 22s linear infinite;
+}
+
+@keyframes cyber-grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 64px 64px;
+  }
+}
+
+/* ── Rotating Conic Neon Halo ── */
+.conic-red-ring {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 32, 32, 0.95) 60deg,
+    rgba(255, 51, 51, 0.25) 140deg,
+    transparent 210deg,
+    rgba(101, 0, 0, 0.9) 290deg,
+    transparent 360deg
+  );
+  animation: spin-conic 8s linear infinite;
+}
+
+@keyframes spin-conic {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Infinite Hardware-Accelerated Marquee ── */
+.marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ── Glass & Neon Utility Surfaces ── */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(18, 18, 18, 0.82) 0%,
+    rgba(10, 10, 10, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-panel-red {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 7, 7, 0.6) 0%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+  border: 1px solid rgba(255, 32, 32, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 0 40px rgba(255, 32, 32, 0.08);
+}
+
+.hero-perspective {
+  perspective: 1100px;
+}
+
+.portrait-fade-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 66%,
+    rgba(0, 0, 0, 0.65) 75%,
+    transparent 84%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 66%,
+    rgba(0, 0, 0, 0.65) 75%,
+    transparent 84%
+  );
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Reduced Motion Compliance ── */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-grid,
+  .conic-red-ring,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
