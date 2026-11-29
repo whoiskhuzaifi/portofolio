@@ -33,7 +33,7 @@ export default function AtmosphericCanvas() {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050505, 0.042);
+    scene.fog = new THREE.FogExp2(0x02040a, 0.04);
 
     const camera = new THREE.PerspectiveCamera(
       55,
@@ -43,31 +43,37 @@ export default function AtmosphericCanvas() {
     );
     camera.position.z = 16;
 
-    // Layer 1: Neon Crimson & Starlight Depth Particle Field
-    const particleCount = isMobile ? 170 : 440;
+    // Layer 1: Electric Blue, Cyan Glow & Starlight Depth Particle Field
+    const particleCount = isMobile ? 160 : 420;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    const neonCrimson = new THREE.Color("#ff003c");
-    const plasmaPinkRed = new THREE.Color("#ff2e63");
-    const volcanicRed = new THREE.Color("#6b001a");
-    const crispWhite = new THREE.Color("#f7f7fb");
+    const electricBlue = new THREE.Color("#2563eb");
+    const vividBlue = new THREE.Color("#3b82f6");
+    const cyanGlow = new THREE.Color("#06b6d4");
+    const cyanIce = new THREE.Color("#38bdf8");
+    const deepIndigo = new THREE.Color("#1e3a8a");
+    const starlightWhite = new THREE.Color("#f8fafc");
 
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3;
-      positions[i3] = (Math.random() - 0.5) * 36;
-      positions[i3 + 1] = (Math.random() - 0.5) * 28;
+      positions[i3] = (Math.random() - 0.5) * 38;
+      positions[i3 + 1] = (Math.random() - 0.5) * 30;
       positions[i3 + 2] = (Math.random() - 0.5) * 24;
 
       const pick = Math.random();
       const c =
-        pick < 0.48
-          ? neonCrimson
-          : pick < 0.72
-            ? plasmaPinkRed
-            : pick < 0.88
-              ? volcanicRed
-              : crispWhite;
+        pick < 0.3
+          ? electricBlue
+          : pick < 0.54
+            ? vividBlue
+            : pick < 0.72
+              ? cyanGlow
+              : pick < 0.85
+                ? cyanIce
+                : pick < 0.93
+                  ? deepIndigo
+                  : starlightWhite;
 
       colors[i3] = c.r;
       colors[i3 + 1] = c.g;
@@ -82,10 +88,10 @@ export default function AtmosphericCanvas() {
     particleGeometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
     const particleMaterial = new THREE.PointsMaterial({
-      size: isMobile ? 0.085 : 0.095,
+      size: isMobile ? 0.08 : 0.09,
       vertexColors: true,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.75,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -93,48 +99,48 @@ export default function AtmosphericCanvas() {
     const particles = new THREE.Points(particleGeometry, particleMaterial);
     scene.add(particles);
 
-    // Layer 2: Dual Cybernetic Wireframe Orbitals
-    const outerRingGeo = new THREE.TorusGeometry(7.2, 0.015, 10, 96);
+    // Layer 2: Dual Luminous Aurora Orbital Rings
+    const outerRingGeo = new THREE.TorusGeometry(7.4, 0.015, 10, 96);
     const outerRingMat = new THREE.MeshBasicMaterial({
-      color: 0xff003c,
+      color: 0x38bdf8,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.14,
       wireframe: true,
     });
     const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
-    outerRing.position.set(3.8, 0.6, -5.8);
+    outerRing.position.set(3.9, 0.7, -5.9);
     outerRing.rotation.x = Math.PI * 0.34;
     scene.add(outerRing);
 
-    const innerRingGeo = new THREE.TorusGeometry(4.6, 0.012, 8, 72);
+    const innerRingGeo = new THREE.TorusGeometry(4.7, 0.012, 8, 72);
     const innerRingMat = new THREE.MeshBasicMaterial({
-      color: 0xff5c8a,
+      color: 0x2563eb,
       transparent: true,
-      opacity: 0.1,
+      opacity: 0.12,
       wireframe: true,
     });
     const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
-    innerRing.position.set(3.8, 0.6, -5.8);
+    innerRing.position.set(3.9, 0.7, -5.9);
     innerRing.rotation.y = Math.PI * 0.28;
     scene.add(innerRing);
 
-    // Layer 3: Sculptural Geodesic Depth Core + Subtle Perspective Floor Grid
+    // Layer 3: Sculptural Geodesic Depth Core + Subtle Perspective Horizon Mesh
     const coreGeo = new THREE.IcosahedronGeometry(2.7, 1);
     const coreMat = new THREE.MeshBasicMaterial({
-      color: 0xff003c,
+      color: 0x06b6d4,
       transparent: true,
-      opacity: 0.075,
+      opacity: 0.07,
       wireframe: true,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    coreMesh.position.set(-5.2, -1.8, -6.5);
+    coreMesh.position.set(-5.4, -1.8, -6.6);
     scene.add(coreMesh);
 
     const horizonGeo = new THREE.PlaneGeometry(46, 26, 26, 16);
     const horizonMat = new THREE.MeshBasicMaterial({
-      color: 0xff003c,
+      color: 0x1e3a8a,
       transparent: true,
-      opacity: 0.055,
+      opacity: 0.08,
       wireframe: true,
     });
     const horizonPlane = new THREE.Mesh(horizonGeo, horizonMat);
@@ -183,25 +189,26 @@ export default function AtmosphericCanvas() {
         mouseX += (targetMouseX - mouseX) * 0.04;
         mouseY += (targetMouseY - mouseY) * 0.04;
 
-        particles.rotation.y = elapsed * 0.026 + mouseX * 0.16;
+        particles.rotation.y = elapsed * 0.022 + mouseX * 0.14;
         particles.rotation.x =
-          elapsed * 0.011 - mouseY * 0.11 + scrollRatio * 0.55;
-        particles.position.y = -scrollRatio * 3.4;
+          elapsed * 0.01 - mouseY * 0.1 + scrollRatio * 0.5;
+        particles.position.y = -scrollRatio * 3.2;
 
-        outerRing.rotation.z = elapsed * 0.085;
-        outerRing.rotation.y = mouseX * 0.34 + scrollRatio * 1.15;
+        outerRing.rotation.z = elapsed * 0.075;
+        outerRing.rotation.y = mouseX * 0.32 + scrollRatio * 1.1;
 
-        innerRing.rotation.z = -elapsed * 0.06;
-        innerRing.rotation.x = Math.PI * 0.25 + mouseY * 0.24 - scrollRatio * 0.8;
+        innerRing.rotation.z = -elapsed * 0.055;
+        innerRing.rotation.x =
+          Math.PI * 0.25 + mouseY * 0.22 - scrollRatio * 0.78;
 
-        coreMesh.rotation.x = elapsed * 0.085 + scrollRatio * 0.75;
-        coreMesh.rotation.y = elapsed * 0.11 - mouseX * 0.24;
+        coreMesh.rotation.x = elapsed * 0.075 + scrollRatio * 0.72;
+        coreMesh.rotation.y = elapsed * 0.1 - mouseX * 0.22;
 
-        horizonPlane.position.z = -6 + ((elapsed * 0.45) % 1.6);
-        horizonPlane.rotation.z = mouseX * 0.04;
+        horizonPlane.position.z = -6 + ((elapsed * 0.42) % 1.6);
+        horizonPlane.rotation.z = mouseX * 0.035;
 
-        camera.position.x = mouseX * 0.95;
-        camera.position.y = -mouseY * 0.62;
+        camera.position.x = mouseX * 0.9;
+        camera.position.y = -mouseY * 0.58;
         camera.lookAt(0, 0, 0);
 
         renderer.render(scene, camera);
@@ -237,7 +244,7 @@ export default function AtmosphericCanvas() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-85"
+      className="pointer-events-none fixed inset-0 z-[1] opacity-80"
     />
   );
 }

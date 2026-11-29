@@ -58,6 +58,7 @@ export interface ProjectWork {
   platform: "YouTube" | "Instagram Reel";
   description: string;
   url: string;
+  youtubeId?: string;
   thumbnailUrl?: string;
   aspectLabel: string;
   formatTag: string;
@@ -289,6 +290,7 @@ export const SELECTED_PROJECTS: ProjectWork[] = [
     platform: "YouTube",
     description: "Project wawancara untuk mata kuliah Pancasila.",
     url: "https://youtu.be/UiROZQNfxYE",
+    youtubeId: "UiROZQNfxYE",
     thumbnailUrl: "https://i.ytimg.com/vi/UiROZQNfxYE/hqdefault.jpg",
     aspectLabel: "16:9 VIDEO INTERVIEW",
     formatTag: "DOCUMENTARY INTERVIEW",
@@ -366,9 +368,9 @@ export const TECH_STACK_JOURNAL: TechStackItem[] = [
     category: "UI Components",
     group: "STYLING",
     description:
-      "Component library berbasis Tailwind CSS untuk membangun elemen antarmuka dan custom theme obsidian-crimson.",
-    role: "Custom Dark Theme, Navbar, Cards, Stats, Timeline, Mockups & Dock",
-    command: '@plugin "daisyui"; // DaisyUI 5 Theme & Components',
+      "Component library berbasis Tailwind CSS untuk membangun elemen antarmuka dan custom theme oled-aurora.",
+    role: "OLED Aurora Theme, Liquid Glass Navbar, Cards, Stats, Timeline, Modals & Dock",
+    command: '@plugin "daisyui"; // DaisyUI 5 OLED Aurora Theme',
   },
   {
     name: "GSAP",
@@ -392,7 +394,7 @@ export const TECH_STACK_JOURNAL: TechStackItem[] = [
     category: "WebGL 3D",
     group: "MOTION & 3D",
     description: "Library JavaScript untuk menampilkan visual 3D di browser.",
-    role: "Atmospheric Red Neon Particles & Wireframe Depth Environment",
+    role: "Atmospheric Electric Blue & Cyan Aurora Particles & Orbital Depth Field",
     command: "new THREE.WebGLRenderer({ alpha: true })",
   },
   {

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { SOCIAL_LINKS, type SocialLink } from "@/data/portfolio";
+import LiquidGlassCard from "./LiquidGlassCard";
 import MagneticButton from "./MagneticButton";
 
 function SocialIcon({ iconKey }: { iconKey: SocialLink["iconKey"] }) {
@@ -101,7 +102,7 @@ export default function Contact() {
       await navigator.clipboard.writeText(handle);
       setCopiedHandle(handle);
       if (timerRef.current) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setCopiedHandle(null), 2200);
+      timerRef.current = window.setTimeout(() => setCopiedHandle(null), 2400);
     } catch {
       // Clipboard API unavailable in restricted context
     }
@@ -111,174 +112,192 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="section-seam relative overflow-hidden bg-base-100 py-28 md:py-36"
+      className="section-seam relative overflow-hidden bg-[#02040a]/45 py-28 md:py-36"
     >
-      {/* Ambient Neon Volumetric Core */}
+      {/* Ambient Aurora Volumetric Core */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/14 blur-[160px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#1e3a8a]/28 via-[#2563eb]/20 to-[#06b6d4]/20 blur-[160px]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 36 }}
+          initial={{ opacity: 0, y: 34 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.22 }}
-          transition={{ duration: 0.82, ease: [0.22, 1, 0.36, 1] }}
-          className="glass-panel-red relative overflow-hidden rounded-[34px] p-8 sm:p-12 md:p-16"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Decorative Moving Grid + HUD Corner Markers */}
-          <div
-            aria-hidden="true"
-            className="cyber-grid pointer-events-none absolute inset-0 opacity-22"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-4 h-6 w-6 border-l-2 border-t-2 border-primary/70"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute right-4 top-4 h-6 w-6 border-r-2 border-t-2 border-primary/70"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 border-b-2 border-l-2 border-primary/70"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-4 right-4 h-6 w-6 border-b-2 border-r-2 border-primary/70"
-          />
+          <LiquidGlassCard
+            variant="elevated"
+            spotlightSize={640}
+            className="rounded-[34px] p-8 sm:p-12 md:p-16"
+          >
+            {/* Decorative Aurora Grid + Optical Corner Markers */}
+            <div
+              aria-hidden="true"
+              className="aurora-grid pointer-events-none absolute inset-0 opacity-24"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-4 top-4 h-6 w-6 border-l-2 border-t-2 border-[#38bdf8]/70"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-4 h-6 w-6 border-r-2 border-t-2 border-[#38bdf8]/70"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 border-b-2 border-l-2 border-[#2563eb]/70"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-4 right-4 h-6 w-6 border-b-2 border-r-2 border-[#2563eb]/70"
+            />
 
-          <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-primary/40 bg-primary/12 px-4 py-1.5">
-                <span className="inline-grid *:[grid-area:1/1]">
-                  <span className="status status-primary status-xs animate-ping" />
-                  <span className="status status-primary status-xs" />
-                </span>
-                <span className="font-mono-tech text-[10px] tracking-[0.32em] text-primary uppercase">
-                  08 / CONTACT ME
-                </span>
+            <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+              {/* Left Copy Column */}
+              <div className="lg:col-span-6">
+                <div className="liquid-glass-pill inline-flex items-center gap-2.5 rounded-full px-4 py-1.5">
+                  <span className="inline-grid *:[grid-area:1/1]">
+                    <span className="status status-info status-xs animate-ping motion-reduce:animate-none" />
+                    <span className="status status-info status-xs" />
+                  </span>
+                  <span className="font-mono-tech text-[10px] tracking-[0.32em] text-[#38bdf8] uppercase">
+                    08 / CONTACT ME
+                  </span>
+                </div>
+
+                <h2
+                  id="contact-heading"
+                  className="text-balance-heading mt-6 font-display text-[clamp(2.6rem,6.5vw,5.3rem)] font-extrabold leading-[0.92] tracking-tighter text-[#f8fafc]"
+                >
+                  LET&apos;S{" "}
+                  <span className="ghost-aurora block">CONNECT</span>
+                </h2>
+
+                <p className="mt-6 max-w-md text-base font-normal leading-relaxed text-[#cbd5e1] sm:text-lg">
+                  Terbuka untuk bertukar ide, belajar bersama, dan membangun
+                  koneksi baru.
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <span className="badge badge-outline h-auto rounded-full border-sky-200/20 bg-[#02040a]/70 px-3.5 py-1.5 font-mono-tech text-[10px] tracking-[0.22em] text-[#cbd5e1] uppercase">
+                    5 PUBLIC CHANNELS
+                  </span>
+                  <span className="badge badge-soft badge-info h-auto rounded-full px-3.5 py-1.5 font-mono-tech text-[10px] tracking-[0.22em] uppercase">
+                    JAKARTA, INDONESIA
+                  </span>
+                </div>
+
+                <p className="mt-8 font-mono-tech text-[10px] tracking-[0.28em] text-[#94a3b8] uppercase">
+                  SELECT A PLATFORM TO REACH OUT →
+                </p>
               </div>
 
-              <h2
-                id="contact-heading"
-                className="mt-6 font-display text-[clamp(2.6rem,6.5vw,5.3rem)] font-extrabold leading-[0.92] tracking-tighter text-base-content"
-              >
-                LET&apos;S <span className="ghost-red block">CONNECT</span>
-              </h2>
-
-              <p className="mt-6 max-w-md text-base font-light leading-relaxed text-base-content/78 sm:text-lg">
-                Terbuka untuk bertukar ide, belajar bersama, dan membangun
-                koneksi baru.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <span className="badge badge-outline h-auto rounded-full border-white/15 bg-base-100/70 px-3.5 py-1.5 font-mono-tech text-[10px] tracking-[0.22em] text-base-content/70 uppercase">
-                  5 PUBLIC CHANNELS
-                </span>
-                <span className="badge badge-soft badge-primary h-auto rounded-full px-3.5 py-1.5 font-mono-tech text-[10px] tracking-[0.22em] uppercase">
-                  JAKARTA, INDONESIA
-                </span>
-              </div>
-
-              <p className="mt-8 font-mono-tech text-[10px] tracking-[0.28em] text-base-content/50 uppercase">
-                SELECT A PLATFORM TO REACH OUT →
-              </p>
-            </div>
-
-            {/* Right Interactive Magnetic Social Channel List */}
-            <div className="flex flex-col gap-3.5 lg:col-span-6">
-              {SOCIAL_LINKS.map((social, idx) => {
-                const isCopied = copiedHandle === social.handle;
-                return (
-                  <motion.div
-                    key={social.name}
-                    initial={{ opacity: 0, x: 24 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.52, delay: idx * 0.07 }}
-                    className="flex items-center gap-2.5"
-                  >
-                    <MagneticButton
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      strength={0.1}
-                      wrapperClassName="block flex-1 min-w-0"
-                      cursorLabel="OPEN"
-                      ariaLabel={`Kunjungi ${social.name} ${social.handle}`}
-                      className="group flex w-full items-center justify-between rounded-2xl border border-white/10 bg-base-100/85 px-5 py-4 transition-all duration-300 hover:border-primary hover:bg-[#1c050e]/90 hover:shadow-[0_0_34px_rgba(255,0,60,0.28)]"
+              {/* Right Interactive Magnetic Liquid Glass Social Channel List */}
+              <div className="flex flex-col gap-3.5 lg:col-span-6">
+                {SOCIAL_LINKS.map((social, idx) => {
+                  const isCopied = copiedHandle === social.handle;
+                  return (
+                    <motion.div
+                      key={social.name}
+                      initial={{ opacity: 0, x: 22 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{
+                        duration: 0.5,
+                        delay: idx * 0.06,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="flex items-center gap-2.5"
                     >
-                      <div className="flex min-w-0 items-center gap-4">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.03] text-base-content transition-all duration-300 group-hover:border-primary/65 group-hover:bg-primary/16 group-hover:text-primary">
-                          <SocialIcon iconKey={social.iconKey} />
-                        </span>
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-display text-base font-extrabold text-base-content">
-                              {social.name}
-                            </p>
-                            <span className="badge badge-ghost badge-xs hidden font-mono-tech text-[9px] tracking-[0.14em] text-base-content/50 uppercase sm:inline-flex">
-                              {social.tag}
-                            </span>
-                          </div>
-                          <p className="truncate font-mono-tech text-xs text-base-content/58 transition-colors group-hover:text-base-content/90">
-                            {social.handle}
-                          </p>
-                        </div>
-                      </div>
-
-                      <ArrowUpRight className="h-5 w-5 shrink-0 text-base-content/45 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
-                    </MagneticButton>
-
-                    <div
-                      className="tooltip tooltip-left"
-                      data-tip={isCopied ? "Tersalin!" : "Salin handle"}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(social.handle)}
-                        aria-label={`Salin handle ${social.name} ${social.handle}`}
-                        className={`btn btn-square h-[74px] w-12 rounded-2xl border transition-all duration-300 ${
-                          isCopied
-                            ? "border-primary bg-primary/20 text-primary"
-                            : "border-white/10 bg-base-100/80 text-base-content/60 hover:border-primary/60 hover:bg-primary/12 hover:text-primary"
-                        }`}
+                      <MagneticButton
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        strength={0.09}
+                        wrapperClassName="block flex-1 min-w-0"
+                        cursorLabel="OPEN"
+                        ariaLabel={`Kunjungi ${social.name} ${social.handle}`}
+                        className="liquid-glass aurora-border-hover group flex w-full items-center justify-between rounded-2xl px-5 py-4 transition-all duration-300"
                       >
-                        {isCopied ? (
-                          <Check className="h-4 w-4" />
-                        ) : (
-                          <Copy className="h-4 w-4" />
-                        )}
-                      </button>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                        <div className="flex min-w-0 items-center gap-4">
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-200/15 bg-sky-400/[0.05] text-[#e2e8f0] transition-all duration-300 group-hover:border-[#38bdf8]/70 group-hover:bg-[#2563eb]/22 group-hover:text-[#38bdf8]">
+                            <SocialIcon iconKey={social.iconKey} />
+                          </span>
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="font-display text-base font-extrabold text-[#f8fafc]">
+                                {social.name}
+                              </p>
+                              <span className="badge badge-ghost badge-xs hidden font-mono-tech text-[9px] tracking-[0.14em] text-[#94a3b8] uppercase sm:inline-flex">
+                                {social.tag}
+                              </span>
+                            </div>
+                            <p className="truncate font-mono-tech text-xs text-[#94a3b8] transition-colors group-hover:text-[#e2e8f0]">
+                              {social.handle}
+                            </p>
+                          </div>
+                        </div>
+
+                        <ArrowUpRight
+                          className="h-5 w-5 shrink-0 text-[#94a3b8] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#38bdf8]"
+                          aria-hidden="true"
+                        />
+                      </MagneticButton>
+
+                      <div
+                        className="tooltip tooltip-left"
+                        data-tip={isCopied ? "Tersalin!" : "Salin handle"}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(social.handle)}
+                          aria-label={`Salin handle ${social.name} ${social.handle}`}
+                          className={`btn btn-square h-[74px] w-12 rounded-2xl border transition-all duration-300 ${
+                            isCopied
+                              ? "border-[#38bdf8] bg-[#2563eb]/28 text-[#38bdf8] shadow-[0_0_24px_rgba(56,189,248,0.3)]"
+                              : "liquid-glass-btn-ghost text-[#94a3b8] hover:text-[#38bdf8]"
+                          }`}
+                        >
+                          {isCopied ? (
+                            <Check className="h-4 w-4" aria-hidden="true" />
+                          ) : (
+                            <Copy className="h-4 w-4" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          </LiquidGlassCard>
         </motion.div>
       </div>
 
-      {/* DaisyUI Copy Feedback Toast */}
+      {/* Liquid Glass Copy Feedback Toast */}
       <AnimatePresence>
         {copiedHandle && (
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 18 }}
-            transition={{ duration: 0.25 }}
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
             className="toast toast-end toast-bottom z-[85] mb-16 lg:mb-4"
           >
             <div
               role="status"
-              className="alert border border-primary/45 bg-base-200/95 text-base-content shadow-[0_12px_36px_rgba(0,0,0,0.8),0_0_24px_rgba(255,0,60,0.28)] backdrop-blur-xl"
+              aria-live="polite"
+              className="alert liquid-glass-elevated border-[#38bdf8]/50 text-[#f8fafc]"
             >
-              <Check className="h-4 w-4 text-primary" />
+              <Check
+                className="h-4 w-4 text-[#38bdf8]"
+                aria-hidden="true"
+              />
               <span className="font-mono-tech text-xs">
-                Handle disalin: <strong className="text-primary">{copiedHandle}</strong>
+                Handle disalin:{" "}
+                <strong className="text-[#38bdf8]">{copiedHandle}</strong>
               </span>
             </div>
           </motion.div>

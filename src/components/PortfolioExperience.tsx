@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionConfig } from "framer-motion";
 
+import AuroraBackground from "./AuroraBackground";
 import Preloader from "./Preloader";
 import Cursor from "./Cursor";
 import ScrollProgress from "./ScrollProgress";
@@ -50,7 +51,7 @@ export default function PortfolioExperience() {
     }
 
     const lenis = new Lenis({
-      lerp: 0.09,
+      lerp: 0.085,
       smoothWheel: true,
       wheelMultiplier: 1,
     });
@@ -93,7 +94,7 @@ export default function PortfolioExperience() {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target as HTMLElement, {
         offset: 0,
-        duration: 1.2,
+        duration: 1.15,
       });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
@@ -102,9 +103,17 @@ export default function PortfolioExperience() {
 
   const handleBackToTop = useCallback(() => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { duration: 1.3 });
+      lenisRef.current.scrollTo(0, { duration: 1.25 });
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, []);
+
+  const handleModalOpenChange = useCallback((isOpen: boolean) => {
+    if (isOpen) {
+      lenisRef.current?.stop();
+    } else {
+      lenisRef.current?.start();
     }
   }, []);
 
@@ -113,17 +122,18 @@ export default function PortfolioExperience() {
       {/* Cinematic Boot Preloader */}
       <Preloader onComplete={handlePreloaderComplete} />
 
-      {/* Atmospheric WebGL 3D Field, Film Grain, Vignette & Progressive Bottom Fade */}
+      {/* Persistent OLED Aurora Mesh + WebGL 3D Field + Cinema Overlays */}
+      <AuroraBackground />
       <AtmosphericCanvas />
       <div className="grain-overlay" aria-hidden="true" />
       <div className="vignette-overlay" aria-hidden="true" />
       <div ref={bottomBlurRef} className="bottom-blur" aria-hidden="true" />
 
-      {/* Lightweight Interactive Reticle Cursor & Top Laser Progress */}
+      {/* Optical Reticle Cursor & Top Aurora Progress Rail */}
       <Cursor />
       <ScrollProgress />
 
-      {/* Adaptive Glassmorphic DaisyUI Navbar + Mobile Quick Dock */}
+      {/* Floating Liquid Glass Navbar + 5-Item Mobile Dock */}
       <Navbar onNavigate={handleNavigate} />
 
       {/* Main 9-Chapter Storytelling Architecture */}
@@ -143,8 +153,8 @@ export default function PortfolioExperience() {
         {/* 5. Skills & Interests */}
         <Skills />
 
-        {/* 6. Projects */}
-        <Works />
+        {/* 6. Projects (with Liquid Glass Preview Modal) */}
+        <Works onModalOpenChange={handleModalOpenChange} />
 
         {/* 7. Tech Stack & Built with AI */}
         <DevJournal />

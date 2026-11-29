@@ -28,8 +28,8 @@ export default function ProfileCard({ onConnectClick }: ProfileCardProps) {
 
     wrap.style.setProperty("--pointer-x", `${px.toFixed(2)}%`);
     wrap.style.setProperty("--pointer-y", `${py.toFixed(2)}%`);
-    wrap.style.setProperty("--rotate-x", `${(-(cx / 5.5)).toFixed(2)}deg`);
-    wrap.style.setProperty("--rotate-y", `${(cy / 5.5).toFixed(2)}deg`);
+    wrap.style.setProperty("--rotate-x", `${(-(cx / 5.8)).toFixed(2)}deg`);
+    wrap.style.setProperty("--rotate-y", `${(cy / 5.8).toFixed(2)}deg`);
   }, []);
 
   const resetTilt = useCallback(() => {
@@ -76,30 +76,40 @@ export default function ProfileCard({ onConnectClick }: ProfileCardProps) {
       <div className="pc-behind" aria-hidden="true" />
       <div ref={shellRef} className="pc-card-shell">
         <div className="pc-card">
+          {/* Specular Top Edge Reflection */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-8 top-0 z-10 h-[1px] bg-gradient-to-r from-transparent via-sky-100/55 to-transparent"
+          />
+
           <div className="pc-inside p-6 sm:p-7">
             <div className="pc-glare" aria-hidden="true" />
 
             {/* Top HUD Header */}
-            <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="relative z-10 flex items-center justify-between border-b border-sky-200/12 pb-4">
               <div className="flex items-center gap-2.5">
                 <span className="inline-grid *:[grid-area:1/1]">
-                  <span className="status status-primary status-xs animate-ping" />
-                  <span className="status status-primary status-xs" />
+                  <span className="status status-info status-xs animate-ping motion-reduce:animate-none" />
+                  <span className="status status-info status-xs" />
                 </span>
-                <span className="font-mono-tech text-[10px] tracking-[0.28em] text-base-content/65 uppercase">
+                <span className="font-mono-tech text-[10px] tracking-[0.28em] text-[#94a3b8] uppercase">
                   IDENTITY DOSSIER
                 </span>
               </div>
-              <span className="badge badge-soft badge-primary badge-xs font-mono-tech tracking-[0.2em]">
+              <span className="badge badge-soft badge-info badge-xs font-mono-tech tracking-[0.2em]">
                 UNPAM · PPKn
               </span>
             </div>
 
             {/* Holographic Portrait Stage */}
-            <div className="relative z-10 my-5 flex h-68 items-center justify-center overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-b from-[#250410]/70 via-[#0a0a0f] to-[#050505] sm:h-76">
+            <div className="relative z-10 my-5 flex h-68 items-center justify-center overflow-hidden rounded-2xl border border-sky-300/20 bg-gradient-to-b from-[#0f2454]/70 via-[#050a1a] to-[#02040a] sm:h-76">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-48 w-48 rounded-full bg-primary/28 blur-[60px]"
+                className="pointer-events-none absolute h-48 w-48 rounded-full bg-[#2563eb]/32 blur-[64px]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-8 right-6 h-32 w-32 rounded-full bg-[#06b6d4]/22 blur-[55px]"
               />
               <div
                 aria-hidden="true"
@@ -109,17 +119,17 @@ export default function ProfileCard({ onConnectClick }: ProfileCardProps) {
                 src={SITE_CONFIG.assets.portrait}
                 alt="Utsman Khuzaifi Abdillah"
                 loading="lazy"
-                className="portrait-fade-mask relative z-10 h-[138%] w-auto max-w-none object-contain drop-shadow-[0_0_28px_rgba(255,0,60,0.38)]"
+                className="portrait-fade-mask relative z-10 h-[138%] w-auto max-w-none object-contain drop-shadow-[0_0_30px_rgba(56,189,248,0.36)]"
               />
             </div>
 
             {/* Identity Strip */}
-            <div className="relative z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-base-100/75 px-4 py-3.5 backdrop-blur-md">
+            <div className="liquid-glass-pill relative z-10 flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
               <div className="min-w-0">
-                <p className="truncate font-display text-sm font-bold tracking-tight text-base-content">
+                <p className="truncate font-display text-sm font-bold tracking-tight text-[#f8fafc]">
                   {SITE_CONFIG.owner}
                 </p>
-                <p className="truncate font-mono-tech text-[10px] tracking-[0.18em] text-base-content/55 uppercase">
+                <p className="truncate font-mono-tech text-[10px] tracking-[0.18em] text-[#94a3b8] uppercase">
                   {SITE_CONFIG.location}
                 </p>
               </div>
@@ -129,10 +139,10 @@ export default function ProfileCard({ onConnectClick }: ProfileCardProps) {
                   onClick={onConnectClick}
                   data-cursor="interactive"
                   data-cursor-label="PING"
-                  className="btn btn-primary btn-xs shrink-0 rounded-full px-3.5 font-mono-tech text-[10px] tracking-[0.18em] uppercase shadow-[0_0_18px_rgba(255,0,60,0.45)]"
+                  className="btn liquid-glass-btn-primary btn-xs h-8 shrink-0 rounded-full px-3.5 font-mono-tech text-[10px] tracking-[0.18em] uppercase"
                 >
                   <span>Connect</span>
-                  <ArrowUpRight className="h-3 w-3" />
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </button>
               )}
             </div>

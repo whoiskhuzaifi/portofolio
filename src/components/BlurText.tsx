@@ -20,7 +20,7 @@ interface WordSegment {
 
 export default function BlurText({
   text = "",
-  delay = 20,
+  delay = 18,
   className = "",
   direction = "bottom",
   stepDuration = 0.28,
@@ -86,7 +86,7 @@ export default function BlurText({
         {segments.map((segment, index) => (
           <span key={index}>
             {segment.isItalic ? (
-              <span className="font-serif italic text-primary/95">
+              <span className="font-serif italic text-[#38bdf8]">
                 {segment.word}
               </span>
             ) : (
@@ -108,7 +108,7 @@ export default function BlurText({
           initial={{
             filter: "blur(8px)",
             opacity: 0,
-            y: direction === "top" ? -16 : 16,
+            y: direction === "top" ? -14 : 14,
           }}
           animate={
             inView
@@ -116,17 +116,17 @@ export default function BlurText({
               : {
                   filter: "blur(8px)",
                   opacity: 0,
-                  y: direction === "top" ? -16 : 16,
+                  y: direction === "top" ? -14 : 14,
                 }
           }
           transition={{
             duration: stepDuration,
             delay: (index * delay) / 1000,
-            ease: [0.22, 1, 0.36, 1],
+            ease: [0.16, 1, 0.3, 1],
           }}
         >
           {segment.isItalic ? (
-            <span className="font-serif italic text-white drop-shadow-[0_0_16px_rgba(255,0,60,0.45)]">
+            <span className="font-serif italic text-[#e0f2fe] drop-shadow-[0_0_16px_rgba(56,189,248,0.48)]">
               {segment.word}
             </span>
           ) : (

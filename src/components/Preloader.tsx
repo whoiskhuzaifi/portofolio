@@ -8,15 +8,15 @@ interface PreloaderProps {
   onComplete: () => void;
 }
 
-const EMBERS = [
-  { left: "10%", top: "22%", size: 4, delay: "0s" },
-  { left: "24%", top: "76%", size: 3, delay: "0.4s" },
-  { left: "40%", top: "16%", size: 5, delay: "0.8s" },
-  { left: "64%", top: "82%", size: 4, delay: "0.2s" },
-  { left: "80%", top: "26%", size: 3, delay: "0.6s" },
-  { left: "89%", top: "68%", size: 5, delay: "1.0s" },
-  { left: "16%", top: "52%", size: 3, delay: "1.2s" },
-  { left: "74%", top: "48%", size: 4, delay: "0.5s" },
+const AURORA_SPARKS = [
+  { left: "11%", top: "22%", size: 4, delay: "0s", tone: "#38bdf8" },
+  { left: "24%", top: "76%", size: 3, delay: "0.4s", tone: "#3b82f6" },
+  { left: "41%", top: "16%", size: 5, delay: "0.8s", tone: "#06b6d4" },
+  { left: "64%", top: "82%", size: 4, delay: "0.2s", tone: "#38bdf8" },
+  { left: "80%", top: "26%", size: 3, delay: "0.6s", tone: "#2563eb" },
+  { left: "89%", top: "68%", size: 5, delay: "1.0s", tone: "#38bdf8" },
+  { left: "16%", top: "52%", size: 3, delay: "1.2s", tone: "#06b6d4" },
+  { left: "74%", top: "48%", size: 4, delay: "0.5s", tone: "#3b82f6" },
 ];
 
 export default function Preloader({ onComplete }: PreloaderProps) {
@@ -45,7 +45,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       onComplete();
     };
 
-    const safetyTimer = window.setTimeout(finish, 3400);
+    const safetyTimer = window.setTimeout(finish, 3200);
 
     const counter = { value: 0 };
     const ctx = gsap.context(() => {
@@ -55,33 +55,33 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
       tl.fromTo(
         logoWrapRef.current,
-        { opacity: 0, scale: 0.78, rotate: -10 },
-        { opacity: 1, scale: 1, rotate: 0, duration: 0.65, ease: "power3.out" }
+        { opacity: 0, scale: 0.82, rotate: -8 },
+        { opacity: 1, scale: 1, rotate: 0, duration: 0.6, ease: "power3.out" }
       )
         .fromTo(
           textRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
-          "-=0.3"
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" },
+          "-=0.28"
         )
         .to(
           counter,
           {
             value: 100,
-            duration: 1.35,
+            duration: 1.25,
             ease: "power2.inOut",
             onUpdate: () => {
               setPercent(Math.round(counter.value));
             },
           },
-          "-=0.2"
+          "-=0.18"
         )
         .to(overlayRef.current, {
           clipPath: "inset(0% 0% 100% 0%)",
           opacity: 0,
-          duration: 0.68,
+          duration: 0.65,
           ease: "power4.inOut",
-          delay: 0.1,
+          delay: 0.08,
         });
     }, overlayRef);
 
@@ -95,9 +95,9 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
   const bootPhase =
     percent < 35
-      ? "CALIBRATING OPTICS"
+      ? "CALIBRATING AURORA FIELD"
       : percent < 75
-        ? "MOUNTING NEON STAGE"
+        ? "REFRACTING LIQUID GLASS"
         : "EXPERIENCE READY";
 
   return (
@@ -106,50 +106,55 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       role="status"
       aria-live="polite"
       aria-label="Memuat portfolio Utsman Khuzaifi Abdillah"
-      className="preloader-overlay fixed inset-0 z-[120] flex flex-col items-center justify-center overflow-hidden bg-base-100 px-6"
+      className="preloader-overlay fixed inset-0 z-[120] flex flex-col items-center justify-center overflow-hidden bg-[#02040a] px-6"
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
     >
-      {/* Animated Perspective Grid */}
+      {/* Animated Precision Aurora Grid */}
       <div
         aria-hidden="true"
-        className="cyber-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(circle_at_center,black_25%,transparent_78%)]"
+        className="aurora-grid pointer-events-none absolute inset-0 opacity-35 [mask-image:radial-gradient(circle_at_center,black_25%,transparent_78%)]"
       />
 
-      {/* Ambient Crimson Volumetric Core */}
+      {/* Ambient Blue & Cyan Volumetric Core */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[440px] w-[440px] rounded-full bg-primary/18 blur-[140px]"
+        className="aurora-blob-a pointer-events-none absolute h-[460px] w-[460px] rounded-full bg-[#2563eb]/22 blur-[145px]"
+      />
+      <div
+        aria-hidden="true"
+        className="aurora-blob-b pointer-events-none absolute h-[340px] w-[340px] translate-x-20 -translate-y-12 rounded-full bg-[#06b6d4]/18 blur-[130px]"
       />
 
-      {/* Floating Glowing Embers */}
+      {/* Floating Aurora Starlight Particles */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {EMBERS.map((ember, i) => (
+        {AURORA_SPARKS.map((spark, i) => (
           <span
             key={i}
-            className="absolute animate-pulse rounded-full bg-primary"
+            className="absolute animate-pulse rounded-full motion-reduce:animate-none"
             style={{
-              left: ember.left,
-              top: ember.top,
-              width: `${ember.size}px`,
-              height: `${ember.size}px`,
-              animationDelay: ember.delay,
-              boxShadow: "0 0 14px #ff003c, 0 0 28px rgba(255,0,60,0.75)",
+              left: spark.left,
+              top: spark.top,
+              width: `${spark.size}px`,
+              height: `${spark.size}px`,
+              backgroundColor: spark.tone,
+              animationDelay: spark.delay,
+              boxShadow: `0 0 14px ${spark.tone}, 0 0 28px rgba(37,99,235,0.75)`,
             }}
           />
         ))}
       </div>
 
-      {/* UNPAM Emblem Inside DaisyUI Radial Progress + Counter-Rotating Orbit */}
+      {/* UNPAM Emblem Inside Liquid Glass Orbital Medallion */}
       <div
         ref={logoWrapRef}
         className="relative z-10 mb-8 flex items-center justify-center"
       >
         <div
           aria-hidden="true"
-          className="conic-red-ring-reverse absolute -inset-4 rounded-full p-[1.5px] opacity-60 [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [mask-composite:exclude]"
+          className="conic-aurora-ring-reverse absolute -inset-4 rounded-full p-[1.5px] opacity-70 [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [mask-composite:exclude]"
         />
         <div
-          className="radial-progress text-primary"
+          className="radial-progress text-[#38bdf8]"
           style={
             {
               "--value": percent,
@@ -160,7 +165,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
           aria-valuenow={percent}
           role="progressbar"
         >
-          <div className="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-primary/40 bg-black p-2.5 shadow-[0_0_50px_rgba(255,0,60,0.34)]">
+          <div className="liquid-glass-elevated relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full p-2.5 shadow-[0_0_54px_rgba(37,99,235,0.38)]">
             <img
               src={SITE_CONFIG.assets.unpamLogo}
               alt="Logo Universitas Pamulang"
@@ -170,36 +175,38 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         </div>
       </div>
 
-      {/* HUD Typography & Telemetry Progress */}
+      {/* HUD Typography & Liquid Progress Telemetry */}
       <div
         ref={textRef}
         className="relative z-10 flex w-full max-w-md flex-col items-center text-center"
       >
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-primary/35 bg-primary/10 px-4 py-1.5">
+        <div className="liquid-glass-pill inline-flex items-center gap-2.5 rounded-full px-4 py-1.5">
           <span className="inline-grid *:[grid-area:1/1]">
-            <span className="status status-primary animate-ping" />
-            <span className="status status-primary" />
+            <span className="status status-info animate-ping motion-reduce:animate-none" />
+            <span className="status status-info" />
           </span>
-          <span className="font-mono-tech text-[10px] tracking-[0.34em] text-primary uppercase sm:text-xs">
+          <span className="font-mono-tech text-[10px] tracking-[0.34em] text-[#38bdf8] uppercase sm:text-xs">
             PREPARING DIGITAL EXPERIENCE
           </span>
         </div>
 
-        <h2 className="mt-4 font-display text-xl font-extrabold tracking-[0.16em] text-base-content uppercase sm:text-2xl">
+        <h2 className="mt-4 font-display text-xl font-extrabold tracking-[0.16em] text-[#f8fafc] uppercase sm:text-2xl">
           UTSMAN KHUZAIFI ABDILLAH
         </h2>
 
-        <progress
-          className="progress progress-primary mt-7 h-1.5 w-full bg-white/10 shadow-[0_0_16px_rgba(255,0,60,0.45)]"
-          value={percent}
-          max={100}
-        />
+        {/* Liquid Glass Progress Track */}
+        <div className="mt-7 h-2 w-full overflow-hidden rounded-full border border-sky-200/15 bg-[#050814]/90 p-[2px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#38bdf8] shadow-[0_0_18px_rgba(56,189,248,0.7)] transition-[width] duration-100 ease-out"
+            style={{ width: `${percent}%` }}
+          />
+        </div>
 
         <div className="mt-3 flex w-full items-center justify-between font-mono-tech text-xs">
-          <span className="tracking-[0.22em] text-base-content/55 uppercase">
+          <span className="tracking-[0.22em] text-[#94a3b8] uppercase">
             {bootPhase}
           </span>
-          <span className="text-sm font-bold tabular-nums text-base-content">
+          <span className="text-sm font-bold tabular-nums text-[#f8fafc]">
             {String(percent).padStart(3, "0")}%
           </span>
         </div>
@@ -210,7 +217,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             setDismissed(true);
             onComplete();
           }}
-          className="btn btn-ghost btn-xs mt-7 rounded-full font-mono-tech text-[10px] tracking-[0.28em] text-base-content/55 uppercase hover:text-primary"
+          className="btn btn-ghost btn-sm mt-7 min-h-11 rounded-full px-5 font-mono-tech text-[10px] tracking-[0.28em] text-[#94a3b8] uppercase hover:bg-sky-400/10 hover:text-[#38bdf8]"
         >
           Skip Intro →
         </button>

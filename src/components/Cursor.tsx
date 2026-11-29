@@ -61,14 +61,14 @@ export default function Cursor() {
     const onPointerOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const interactive = target?.closest(
-        "a, button, [role='tab'], [data-cursor='interactive']"
+        "a, button, [role='tab'], [role='button'], [data-cursor='interactive']"
       ) as HTMLElement | null;
 
       if (interactive) {
         const customLabel = interactive.getAttribute("data-cursor-label") || "";
         labelEl.textContent = customLabel;
         labelEl.style.opacity = customLabel ? "1" : "0";
-        targetScale = customLabel ? 2.4 : 1.95;
+        targetScale = customLabel ? 2.4 : 1.92;
         isHovered = true;
       } else {
         labelEl.textContent = "";
@@ -79,11 +79,11 @@ export default function Cursor() {
     };
 
     const onMouseDown = () => {
-      targetScale = isHovered ? 1.55 : 0.72;
+      targetScale = isHovered ? 1.52 : 0.72;
     };
 
     const onMouseUp = () => {
-      targetScale = isHovered ? (labelEl.textContent ? 2.4 : 1.95) : 1;
+      targetScale = isHovered ? (labelEl.textContent ? 2.4 : 1.92) : 1;
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
@@ -94,17 +94,17 @@ export default function Cursor() {
 
     const frame = () => {
       rafId = window.requestAnimationFrame(frame);
-      cx += (mx - cx) * 0.15;
-      cy += (my - cy) * 0.15;
-      scale += (targetScale - scale) * 0.16;
+      cx += (mx - cx) * 0.16;
+      cy += (my - cy) * 0.16;
+      scale += (targetScale - scale) * 0.17;
 
       outer.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${scale})`;
       outer.style.borderColor = isHovered
-        ? "rgba(255, 0, 60, 0.95)"
-        : "rgba(247, 247, 251, 0.42)";
+        ? "rgba(56, 189, 248, 0.92)"
+        : "rgba(186, 230, 253, 0.36)";
       outer.style.backgroundColor = isHovered
-        ? "rgba(255, 0, 60, 0.16)"
-        : "transparent";
+        ? "rgba(37, 99, 235, 0.22)"
+        : "rgba(56, 189, 248, 0.04)";
       dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
     };
     rafId = window.requestAnimationFrame(frame);
@@ -126,24 +126,25 @@ export default function Cursor() {
       <div
         ref={outerRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] flex h-10 w-10 items-center justify-center rounded-full border border-white/45 opacity-0 transition-[border-color,background-color,opacity] duration-200"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] flex h-10 w-10 items-center justify-center rounded-full border border-sky-200/40 opacity-0 backdrop-blur-[2px] transition-[border-color,background-color,opacity] duration-200"
         style={{
           willChange: "transform",
-          boxShadow: "0 0 26px rgba(255, 0, 60, 0.28)",
+          boxShadow:
+            "0 0 28px rgba(56, 189, 248, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25)",
         }}
       >
         <span
           ref={labelRef}
-          className="font-mono-tech text-[4.5px] font-bold tracking-[0.2em] text-white uppercase opacity-0 transition-opacity duration-150"
+          className="font-mono-tech text-[4.5px] font-bold tracking-[0.2em] text-sky-50 uppercase opacity-0 transition-opacity duration-150"
         />
       </div>
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-1.5 w-1.5 rounded-full bg-primary opacity-0 transition-opacity duration-200"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] h-1.5 w-1.5 rounded-full bg-[#38bdf8] opacity-0 transition-opacity duration-200"
         style={{
           willChange: "transform",
-          boxShadow: "0 0 12px #ff003c, 0 0 24px rgba(255, 0, 60, 0.85)",
+          boxShadow: "0 0 12px #38bdf8, 0 0 24px rgba(37, 99, 235, 0.9)",
         }}
       />
     </>

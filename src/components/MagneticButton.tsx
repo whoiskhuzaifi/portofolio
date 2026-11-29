@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -26,7 +26,7 @@ export default function MagneticButton({
   onClick,
   ariaLabel,
   cursorLabel,
-  strength = 0.22,
+  strength = 0.2,
   type = "button",
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -36,6 +36,7 @@ export default function MagneticButton({
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     const rect = el.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);
@@ -47,12 +48,15 @@ export default function MagneticButton({
   };
 
   const style = {
-    transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+    transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`,
     transition:
       offset.x === 0 && offset.y === 0
-        ? "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
+        ? "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)"
         : "transform 0.12s ease-out",
+    willChange: "transform",
   };
+
+  const interactiveClasses = `touch-manipulation active:scale-[0.98] ${className}`;
 
   return (
     <div
@@ -71,7 +75,7 @@ export default function MagneticButton({
           aria-label={ariaLabel}
           data-cursor="interactive"
           data-cursor-label={cursorLabel}
-          className={className}
+          className={interactiveClasses}
         >
           {children}
         </a>
@@ -82,7 +86,7 @@ export default function MagneticButton({
           aria-label={ariaLabel}
           data-cursor="interactive"
           data-cursor-label={cursorLabel}
-          className={className}
+          className={interactiveClasses}
         >
           {children}
         </button>

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import {
   JetBrains_Mono,
   Playfair_Display,
-  Space_Grotesk,
+  Plus_Jakarta_Sans,
   Syne,
 } from "next/font/google";
 import "./globals.css";
@@ -15,10 +15,10 @@ const syne = Syne({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -38,7 +38,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#ff003c",
+  themeColor: "#2563EB",
   colorScheme: "dark",
   viewportFit: "cover",
 };
@@ -58,7 +58,9 @@ export const metadata: Metadata = {
     "Pendidikan Pancasila dan Kewarganegaraan",
     "FKIP UNPAM",
     "Technology Enthusiast",
-    "Cinematic Futuristic Portfolio",
+    "OLED Dark Mode Portfolio",
+    "Liquid Glass UI",
+    "Aurora UI",
     "Next.js Portfolio",
     "DaisyUI",
   ],
@@ -158,8 +160,8 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      data-theme="obsidian-crimson"
-      className={`${syne.variable} ${spaceGrotesk.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+      data-theme="oled-aurora"
+      className={`${syne.variable} ${plusJakarta.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <link
@@ -176,7 +178,7 @@ export default function RootLayout({
       <body className="antialiased selection:bg-primary selection:text-primary-content">
         <a
           href="#main-content"
-          className="btn btn-primary btn-sm sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] font-mono-tech text-xs uppercase"
+          className="btn btn-primary btn-sm sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] rounded-full font-mono-tech text-xs uppercase"
         >
           Skip to main content
         </a>
