@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
 import "./ProfileCard.css";
 
@@ -27,8 +28,8 @@ export default function ProfileCard({ onConnectClick }: ProfileCardProps) {
 
     wrap.style.setProperty("--pointer-x", `${px.toFixed(2)}%`);
     wrap.style.setProperty("--pointer-y", `${py.toFixed(2)}%`);
-    wrap.style.setProperty("--rotate-x", `${(-(cx / 6)).toFixed(2)}deg`);
-    wrap.style.setProperty("--rotate-y", `${(cy / 6).toFixed(2)}deg`);
+    wrap.style.setProperty("--rotate-x", `${(-(cx / 5.5)).toFixed(2)}deg`);
+    wrap.style.setProperty("--rotate-y", `${(cy / 5.5).toFixed(2)}deg`);
   }, []);
 
   const resetTilt = useCallback(() => {
@@ -45,7 +46,9 @@ export default function ProfileCard({ onConnectClick }: ProfileCardProps) {
   useEffect(() => {
     const shell = shellRef.current;
     if (!shell) return;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     const isCoarse = window.matchMedia("(pointer: coarse)").matches;
     if (prefersReduced || isCoarse) return;
 
@@ -69,7 +72,7 @@ export default function ProfileCard({ onConnectClick }: ProfileCardProps) {
   }, [setTilt, resetTilt]);
 
   return (
-    <div ref={wrapRef} className="pc-card-wrapper w-full max-w-md mx-auto">
+    <div ref={wrapRef} className="pc-card-wrapper mx-auto w-full max-w-md">
       <div className="pc-behind" aria-hidden="true" />
       <div ref={shellRef} className="pc-card-shell">
         <div className="pc-card">
@@ -79,37 +82,44 @@ export default function ProfileCard({ onConnectClick }: ProfileCardProps) {
             {/* Top HUD Header */}
             <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
-                <span className="h-2 w-2 rounded-full bg-[#FF3333] shadow-[0_0_12px_#FF3333]" />
-                <span className="font-mono-tech text-[10px] tracking-[0.28em] text-[#888888] uppercase">
+                <span className="inline-grid *:[grid-area:1/1]">
+                  <span className="status status-primary status-xs animate-ping" />
+                  <span className="status status-primary status-xs" />
+                </span>
+                <span className="font-mono-tech text-[10px] tracking-[0.28em] text-base-content/65 uppercase">
                   IDENTITY DOSSIER
                 </span>
               </div>
-              <span className="font-mono-tech text-[10px] tracking-[0.2em] text-[#FF3333]">
+              <span className="badge badge-soft badge-primary badge-xs font-mono-tech tracking-[0.2em]">
                 UNPAM · PPKn
               </span>
             </div>
 
-            {/* Portrait Stage */}
-            <div className="relative z-10 my-5 flex h-64 sm:h-72 items-center justify-center overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-b from-[#1a0505]/70 via-[#080808] to-[#050505]">
+            {/* Holographic Portrait Stage */}
+            <div className="relative z-10 my-5 flex h-68 items-center justify-center overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-b from-[#250410]/70 via-[#0a0a0f] to-[#050505] sm:h-76">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-44 w-44 rounded-full bg-[#FF2020]/25 blur-[55px]"
+                className="pointer-events-none absolute h-48 w-48 rounded-full bg-primary/28 blur-[60px]"
+              />
+              <div
+                aria-hidden="true"
+                className="scan-beam pointer-events-none absolute inset-x-0 top-0 h-24 opacity-60"
               />
               <img
                 src={SITE_CONFIG.assets.portrait}
                 alt="Utsman Khuzaifi Abdillah"
                 loading="lazy"
-                className="portrait-fade-mask relative z-10 h-[138%] w-auto max-w-none object-contain drop-shadow-[0_0_24px_rgba(255,32,32,0.3)]"
+                className="portrait-fade-mask relative z-10 h-[138%] w-auto max-w-none object-contain drop-shadow-[0_0_28px_rgba(255,0,60,0.38)]"
               />
             </div>
 
             {/* Identity Strip */}
-            <div className="relative z-10 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/60 px-4 py-3 backdrop-blur-md">
+            <div className="relative z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-base-100/75 px-4 py-3.5 backdrop-blur-md">
               <div className="min-w-0">
-                <p className="font-display text-sm font-bold tracking-tight text-[#F5F5F5] truncate">
+                <p className="truncate font-display text-sm font-bold tracking-tight text-base-content">
                   {SITE_CONFIG.owner}
                 </p>
-                <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[#888888] uppercase truncate">
+                <p className="truncate font-mono-tech text-[10px] tracking-[0.18em] text-base-content/55 uppercase">
                   {SITE_CONFIG.location}
                 </p>
               </div>
@@ -118,9 +128,11 @@ export default function ProfileCard({ onConnectClick }: ProfileCardProps) {
                   type="button"
                   onClick={onConnectClick}
                   data-cursor="interactive"
-                  className="shrink-0 rounded-full border border-[#FF2020]/60 bg-[#FF2020]/15 px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#F5F5F5] uppercase transition-all duration-300 hover:bg-[#FF2020] hover:text-[#050505] hover:shadow-[0_0_20px_rgba(255,32,32,0.5)]"
+                  data-cursor-label="PING"
+                  className="btn btn-primary btn-xs shrink-0 rounded-full px-3.5 font-mono-tech text-[10px] tracking-[0.18em] uppercase shadow-[0_0_18px_rgba(255,0,60,0.45)]"
                 >
-                  Connect
+                  <span>Connect</span>
+                  <ArrowUpRight className="h-3 w-3" />
                 </button>
               )}
             </div>

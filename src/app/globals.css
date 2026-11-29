@@ -1,28 +1,68 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+  exclude: rootscrollgutter;
+}
+
+@plugin "daisyui/theme" {
+  name: "obsidian-crimson";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #050505;
+  --color-base-200: #0b0b0f;
+  --color-base-300: #14141c;
+  --color-base-content: #f7f7fb;
+  --color-primary: #ff003c;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ff2e63;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ff5c8a;
+  --color-accent-content: #050505;
+  --color-neutral: #181822;
+  --color-neutral-content: #e4e4ef;
+  --color-info: #38bdf8;
+  --color-info-content: #050505;
+  --color-success: #22c55e;
+  --color-success-content: #050505;
+  --color-warning: #f59e0b;
+  --color-warning-content: #050505;
+  --color-error: #ff003c;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
 
 @theme {
   --font-display: var(--font-syne), "Syne", sans-serif;
-  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-sans: var(--font-space-grotesk), "Space Grotesk", sans-serif;
   --font-serif: var(--font-playfair), "Playfair Display", serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
 
   --color-obsidian: #050505;
-  --color-surface: #0d0d0d;
-  --color-crimson: #ff2020;
-  --color-neon-red: #ff3333;
-  --color-dark-red: #650000;
-  --color-ink: #f5f5f5;
-  --color-muted: #888888;
+  --color-obsidian-soft: #0b0b0f;
+  --color-surface: #12121a;
+  --color-crimson: #ff003c;
+  --color-neon-red: #ff2a5f;
+  --color-dark-red: #6b001a;
+  --color-ink: #f7f7fb;
+  --color-muted: #9090a4;
 }
 
 :root {
   --bg-primary: #050505;
-  --bg-secondary: #0d0d0d;
-  --red-primary: #ff2020;
-  --red-neon: #ff3333;
-  --red-dark: #650000;
-  --ink-white: #f5f5f5;
-  --ink-muted: #888888;
+  --bg-secondary: #0b0b0f;
+  --red-primary: #ff003c;
+  --red-neon: #ff2a5f;
+  --red-dark: #6b001a;
+  --ink-white: #f7f7fb;
+  --ink-muted: #9090a4;
 }
 
 *,
@@ -44,8 +84,8 @@ body {
   margin: 0;
   padding: 0;
   background-color: #050505;
-  color: #f5f5f5;
-  font-family: var(--font-inter), "Inter", sans-serif;
+  color: #f7f7fb;
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -53,7 +93,7 @@ body {
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 32, 32, 0.45) #050505;
+  scrollbar-color: rgba(255, 0, 60, 0.55) #050505;
 }
 
 html::-webkit-scrollbar {
@@ -65,43 +105,26 @@ html::-webkit-scrollbar-track {
 }
 
 html::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ff2020, #650000);
+  background: linear-gradient(180deg, #ff003c, #6b001a);
   border-radius: 999px;
 }
 
 ::selection {
-  background: #ff2020;
-  color: #050505;
+  background: #ff003c;
+  color: #ffffff;
 }
 
 ::-moz-selection {
-  background: #ff2020;
-  color: #050505;
+  background: #ff003c;
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid #ff3333;
+  outline: 2px solid #ff003c;
   outline-offset: 3px;
 }
 
-/* ── Cinematic Ghost Typography (Sarang Architecture DNA + Red Neon) ── */
-.ghost {
-  font-family: var(--font-playfair), "Playfair Display", serif;
-  font-style: italic;
-  font-weight: 400;
-  color: transparent;
-  -webkit-text-stroke: 1.4px rgba(245, 245, 245, 0.45);
-  letter-spacing: -0.01em;
-}
-
-.ghost-red {
-  font-family: var(--font-syne), "Syne", sans-serif;
-  font-weight: 800;
-  color: transparent;
-  -webkit-text-stroke: 1.4px #ff2020;
-  filter: drop-shadow(0 0 18px rgba(255, 32, 32, 0.35));
-}
-
+/* ── Futuristic Editorial Typography ── */
 .font-display {
   font-family: var(--font-syne), "Syne", sans-serif;
 }
@@ -110,13 +133,37 @@ html::-webkit-scrollbar-thumb {
   font-family: var(--font-jetbrains), "JetBrains Mono", monospace;
 }
 
-/* ── Atmospheric Overlays ── */
+.ghost {
+  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 1.35px rgba(247, 247, 251, 0.45);
+  letter-spacing: -0.01em;
+}
+
+.ghost-red {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ff003c;
+  filter: drop-shadow(0 0 22px rgba(255, 0, 60, 0.42));
+}
+
+.text-neon-gradient {
+  background: linear-gradient(110deg, #ffffff 0%, #ffd0dc 36%, #ff2a5f 68%, #ff003c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Atmospheric Cinema Overlays ── */
 .grain-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.045;
+  opacity: 0.04;
   contain: strict;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -128,9 +175,9 @@ html::-webkit-scrollbar-thumb {
   z-index: 35;
   background: radial-gradient(
     ellipse at 50% 50%,
-    transparent 52%,
-    rgba(5, 5, 5, 0.58) 84%,
-    rgba(5, 5, 5, 0.92) 100%
+    transparent 54%,
+    rgba(5, 5, 5, 0.56) 84%,
+    rgba(5, 5, 5, 0.94) 100%
   );
 }
 
@@ -139,29 +186,61 @@ html::-webkit-scrollbar-thumb {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 110px;
+  height: 112px;
   pointer-events: none;
-  z-index: 40;
+  z-index: 38;
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(5, 5, 5, 0.58) 55%,
+    rgba(5, 5, 5, 0.62) 58%,
     rgba(5, 5, 5, 0.96) 100%
   );
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  mask-image: linear-gradient(to bottom, transparent, black 62%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 62%);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  mask-image: linear-gradient(to bottom, transparent, black 64%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 64%);
   transition: opacity 0.25s ease-out;
 }
 
-/* ── Futuristic Moving Grid ── */
+/* ── Section Transition Laser Seam ── */
+.section-seam {
+  position: relative;
+}
+
+.section-seam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 1180px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 18%,
+    rgba(255, 0, 60, 0.55) 50%,
+    rgba(255, 255, 255, 0.08) 82%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* ── Futuristic Moving Grid & Scanlines ── */
 .cyber-grid {
   background-image:
-    linear-gradient(rgba(255, 32, 32, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 32, 32, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(255, 0, 60, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 60, 0.09) 1px, transparent 1px);
   background-size: 64px 64px;
-  animation: cyber-grid-drift 22s linear infinite;
+  animation: cyber-grid-drift 20s linear infinite;
+}
+
+.cyber-grid-fine {
+  background-image:
+    linear-gradient(rgba(255, 0, 60, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 60, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 @keyframes cyber-grid-drift {
@@ -173,18 +252,58 @@ html::-webkit-scrollbar-thumb {
   }
 }
 
-/* ── Rotating Conic Neon Halo ── */
+.scan-beam {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 0, 60, 0.14) 48%,
+    rgba(255, 0, 60, 0.55) 50%,
+    rgba(255, 0, 60, 0.14) 52%,
+    transparent 100%
+  );
+  animation: scan-sweep 6.5s ease-in-out infinite;
+}
+
+@keyframes scan-sweep {
+  0%,
+  100% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(110%);
+    opacity: 0.9;
+  }
+}
+
+/* ── Rotating Conic Neon Rings & Subtle Levitation ── */
 .conic-red-ring {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(255, 32, 32, 0.95) 60deg,
-    rgba(255, 51, 51, 0.25) 140deg,
-    transparent 210deg,
-    rgba(101, 0, 0, 0.9) 290deg,
+    rgba(255, 0, 60, 0.98) 65deg,
+    rgba(255, 46, 99, 0.25) 145deg,
+    transparent 215deg,
+    rgba(107, 0, 26, 0.95) 295deg,
     transparent 360deg
   );
-  animation: spin-conic 8s linear infinite;
+  animation: spin-conic 7.5s linear infinite;
+}
+
+.conic-red-ring-reverse {
+  background: conic-gradient(
+    from 180deg,
+    transparent 0deg,
+    rgba(255, 92, 138, 0.65) 45deg,
+    transparent 130deg,
+    rgba(255, 0, 60, 0.85) 260deg,
+    transparent 360deg
+  );
+  animation: spin-conic-reverse 13s linear infinite;
 }
 
 @keyframes spin-conic {
@@ -196,7 +315,30 @@ html::-webkit-scrollbar-thumb {
   }
 }
 
-/* ── Infinite Hardware-Accelerated Marquee ── */
+@keyframes spin-conic-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/* ── Infinite Hardware-Accelerated Dual-Direction Marquee ── */
 .marquee-viewport {
   overflow: hidden;
   mask-image: linear-gradient(
@@ -218,11 +360,19 @@ html::-webkit-scrollbar-thumb {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 32s linear infinite;
   will-change: transform;
 }
 
-.marquee-track:hover {
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover,
+.marquee-track-reverse:hover {
   animation-play-state: paused;
 }
 
@@ -235,28 +385,59 @@ html::-webkit-scrollbar-thumb {
   }
 }
 
-/* ── Glass & Neon Utility Surfaces ── */
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ── Obsidian Crimson Glassmorphism Surfaces ── */
 .glass-panel {
   background: linear-gradient(
     145deg,
-    rgba(18, 18, 18, 0.82) 0%,
-    rgba(10, 10, 10, 0.72) 100%
+    rgba(20, 20, 28, 0.78) 0%,
+    rgba(10, 10, 14, 0.72) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 64px rgba(0, 0, 0, 0.55);
 }
 
 .glass-panel-red {
   background: linear-gradient(
     145deg,
-    rgba(28, 7, 7, 0.6) 0%,
-    rgba(10, 10, 10, 0.85) 100%
+    rgba(38, 6, 16, 0.62) 0%,
+    rgba(11, 11, 15, 0.86) 58%,
+    rgba(24, 4, 11, 0.78) 100%
   );
-  border: 1px solid rgba(255, 32, 32, 0.25);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 0 40px rgba(255, 32, 32, 0.08);
+  border: 1px solid rgba(255, 0, 60, 0.28);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 92, 138, 0.16),
+    0 0 50px rgba(255, 0, 60, 0.11),
+    0 28px 70px rgba(0, 0, 0, 0.65);
+}
+
+.neon-border-hover {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neon-border-hover:hover {
+  border-color: rgba(255, 0, 60, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 92, 138, 0.2),
+    0 0 36px rgba(255, 0, 60, 0.2),
+    0 24px 60px rgba(0, 0, 0, 0.75);
 }
 
 .hero-perspective {
@@ -293,7 +474,11 @@ html::-webkit-scrollbar-thumb {
 @media (prefers-reduced-motion: reduce) {
   .cyber-grid,
   .conic-red-ring,
-  .marquee-track {
+  .conic-red-ring-reverse,
+  .scan-beam,
+  .float-slow,
+  .marquee-track,
+  .marquee-track-reverse {
     animation: none !important;
   }
 

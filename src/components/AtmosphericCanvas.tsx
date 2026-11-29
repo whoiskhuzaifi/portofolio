@@ -10,7 +10,9 @@ export default function AtmosphericCanvas() {
     const container = containerRef.current;
     if (!container) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     const isMobile = window.innerWidth < 768;
 
     let renderer: THREE.WebGLRenderer;
@@ -31,7 +33,7 @@ export default function AtmosphericCanvas() {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050505, 0.045);
+    scene.fog = new THREE.FogExp2(0x050505, 0.042);
 
     const camera = new THREE.PerspectiveCamera(
       55,
@@ -41,45 +43,49 @@ export default function AtmosphericCanvas() {
     );
     camera.position.z = 16;
 
-    // ── Layer 1: Atmospheric crimson & crimson-white embers ──
-    const particleCount = isMobile ? 180 : 420;
+    // Layer 1: Neon Crimson & Starlight Depth Particle Field
+    const particleCount = isMobile ? 170 : 440;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    const crimson = new THREE.Color("#FF2020");
-    const neonRed = new THREE.Color("#FF3333");
-    const darkRed = new THREE.Color("#650000");
-    const softWhite = new THREE.Color("#F5F5F5");
+    const neonCrimson = new THREE.Color("#ff003c");
+    const plasmaPinkRed = new THREE.Color("#ff2e63");
+    const volcanicRed = new THREE.Color("#6b001a");
+    const crispWhite = new THREE.Color("#f7f7fb");
 
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3;
-      positions[i3] = (Math.random() - 0.5) * 34;
-      positions[i3 + 1] = (Math.random() - 0.5) * 26;
-      positions[i3 + 2] = (Math.random() - 0.5) * 22;
+      positions[i3] = (Math.random() - 0.5) * 36;
+      positions[i3 + 1] = (Math.random() - 0.5) * 28;
+      positions[i3 + 2] = (Math.random() - 0.5) * 24;
 
       const pick = Math.random();
       const c =
         pick < 0.48
-          ? crimson
-          : pick < 0.74
-            ? neonRed
-            : pick < 0.9
-              ? darkRed
-              : softWhite;
+          ? neonCrimson
+          : pick < 0.72
+            ? plasmaPinkRed
+            : pick < 0.88
+              ? volcanicRed
+              : crispWhite;
+
       colors[i3] = c.r;
       colors[i3 + 1] = c.g;
       colors[i3 + 2] = c.b;
     }
 
     const particleGeometry = new THREE.BufferGeometry();
-    particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    particleGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(positions, 3)
+    );
     particleGeometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
     const particleMaterial = new THREE.PointsMaterial({
-      size: isMobile ? 0.08 : 0.095,
+      size: isMobile ? 0.085 : 0.095,
       vertexColors: true,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.78,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -87,29 +93,54 @@ export default function AtmosphericCanvas() {
     const particles = new THREE.Points(particleGeometry, particleMaterial);
     scene.add(particles);
 
-    // ── Layer 2: Subtle Wireframe Orbit Ring + Icosahedron Depth Anchor ──
-    const ringGeometry = new THREE.TorusGeometry(6.8, 0.014, 12, 96);
-    const ringMaterial = new THREE.MeshBasicMaterial({
-      color: 0xff2020,
+    // Layer 2: Dual Cybernetic Wireframe Orbitals
+    const outerRingGeo = new THREE.TorusGeometry(7.2, 0.015, 10, 96);
+    const outerRingMat = new THREE.MeshBasicMaterial({
+      color: 0xff003c,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.16,
       wireframe: true,
     });
-    const ring = new THREE.Mesh(ringGeometry, ringMaterial);
-    ring.position.set(3.2, 0.5, -5.5);
-    ring.rotation.x = Math.PI * 0.32;
-    scene.add(ring);
+    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+    outerRing.position.set(3.8, 0.6, -5.8);
+    outerRing.rotation.x = Math.PI * 0.34;
+    scene.add(outerRing);
 
-    const coreGeometry = new THREE.IcosahedronGeometry(2.6, 1);
-    const coreMaterial = new THREE.MeshBasicMaterial({
-      color: 0xff3333,
+    const innerRingGeo = new THREE.TorusGeometry(4.6, 0.012, 8, 72);
+    const innerRingMat = new THREE.MeshBasicMaterial({
+      color: 0xff5c8a,
       transparent: true,
-      opacity: 0.06,
+      opacity: 0.1,
       wireframe: true,
     });
-    const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
-    coreMesh.position.set(-4.5, -1.5, -6);
+    const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
+    innerRing.position.set(3.8, 0.6, -5.8);
+    innerRing.rotation.y = Math.PI * 0.28;
+    scene.add(innerRing);
+
+    // Layer 3: Sculptural Geodesic Depth Core + Subtle Perspective Floor Grid
+    const coreGeo = new THREE.IcosahedronGeometry(2.7, 1);
+    const coreMat = new THREE.MeshBasicMaterial({
+      color: 0xff003c,
+      transparent: true,
+      opacity: 0.075,
+      wireframe: true,
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    coreMesh.position.set(-5.2, -1.8, -6.5);
     scene.add(coreMesh);
+
+    const horizonGeo = new THREE.PlaneGeometry(46, 26, 26, 16);
+    const horizonMat = new THREE.MeshBasicMaterial({
+      color: 0xff003c,
+      transparent: true,
+      opacity: 0.055,
+      wireframe: true,
+    });
+    const horizonPlane = new THREE.Mesh(horizonGeo, horizonMat);
+    horizonPlane.rotation.x = -Math.PI * 0.43;
+    horizonPlane.position.set(0, -7.8, -6);
+    scene.add(horizonPlane);
 
     let mouseX = 0;
     let mouseY = 0;
@@ -142,12 +173,8 @@ export default function AtmosphericCanvas() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
 
-    const renderStatic = () => {
-      renderer.render(scene, camera);
-    };
-
     if (prefersReduced) {
-      renderStatic();
+      renderer.render(scene, camera);
     } else {
       const animate = () => {
         rafId = window.requestAnimationFrame(animate);
@@ -156,18 +183,25 @@ export default function AtmosphericCanvas() {
         mouseX += (targetMouseX - mouseX) * 0.04;
         mouseY += (targetMouseY - mouseY) * 0.04;
 
-        particles.rotation.y = elapsed * 0.028 + mouseX * 0.18;
-        particles.rotation.x = elapsed * 0.012 - mouseY * 0.12 + scrollRatio * 0.6;
-        particles.position.y = -scrollRatio * 3.2;
+        particles.rotation.y = elapsed * 0.026 + mouseX * 0.16;
+        particles.rotation.x =
+          elapsed * 0.011 - mouseY * 0.11 + scrollRatio * 0.55;
+        particles.position.y = -scrollRatio * 3.4;
 
-        ring.rotation.z = elapsed * 0.08;
-        ring.rotation.y = mouseX * 0.35 + scrollRatio * 1.1;
+        outerRing.rotation.z = elapsed * 0.085;
+        outerRing.rotation.y = mouseX * 0.34 + scrollRatio * 1.15;
 
-        coreMesh.rotation.x = elapsed * 0.09 + scrollRatio * 0.8;
-        coreMesh.rotation.y = elapsed * 0.11 - mouseX * 0.25;
+        innerRing.rotation.z = -elapsed * 0.06;
+        innerRing.rotation.x = Math.PI * 0.25 + mouseY * 0.24 - scrollRatio * 0.8;
 
-        camera.position.x = mouseX * 0.9;
-        camera.position.y = -mouseY * 0.6;
+        coreMesh.rotation.x = elapsed * 0.085 + scrollRatio * 0.75;
+        coreMesh.rotation.y = elapsed * 0.11 - mouseX * 0.24;
+
+        horizonPlane.position.z = -6 + ((elapsed * 0.45) % 1.6);
+        horizonPlane.rotation.z = mouseX * 0.04;
+
+        camera.position.x = mouseX * 0.95;
+        camera.position.y = -mouseY * 0.62;
         camera.lookAt(0, 0, 0);
 
         renderer.render(scene, camera);
@@ -183,10 +217,14 @@ export default function AtmosphericCanvas() {
 
       particleGeometry.dispose();
       particleMaterial.dispose();
-      ringGeometry.dispose();
-      ringMaterial.dispose();
-      coreGeometry.dispose();
-      coreMaterial.dispose();
+      outerRingGeo.dispose();
+      outerRingMat.dispose();
+      innerRingGeo.dispose();
+      innerRingMat.dispose();
+      coreGeo.dispose();
+      coreMat.dispose();
+      horizonGeo.dispose();
+      horizonMat.dispose();
       renderer.dispose();
 
       if (renderer.domElement.parentNode === container) {

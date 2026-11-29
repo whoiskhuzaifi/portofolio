@@ -5,11 +5,13 @@ import { useRef, useState, type ReactNode, type MouseEvent } from "react";
 interface MagneticButtonProps {
   children: ReactNode;
   className?: string;
+  wrapperClassName?: string;
   href?: string;
   target?: string;
   rel?: string;
   onClick?: () => void;
   ariaLabel?: string;
+  cursorLabel?: string;
   strength?: number;
   type?: "button" | "submit" | "reset";
 }
@@ -17,12 +19,14 @@ interface MagneticButtonProps {
 export default function MagneticButton({
   children,
   className = "",
+  wrapperClassName = "inline-block",
   href,
   target,
   rel,
   onClick,
   ariaLabel,
-  strength = 0.24,
+  cursorLabel,
+  strength = 0.22,
   type = "button",
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -56,7 +60,7 @@ export default function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={style}
-      className="inline-block"
+      className={wrapperClassName}
     >
       {href ? (
         <a
@@ -66,6 +70,7 @@ export default function MagneticButton({
           onClick={onClick}
           aria-label={ariaLabel}
           data-cursor="interactive"
+          data-cursor-label={cursorLabel}
           className={className}
         >
           {children}
@@ -76,6 +81,7 @@ export default function MagneticButton({
           onClick={onClick}
           aria-label={ariaLabel}
           data-cursor="interactive"
+          data-cursor-label={cursorLabel}
           className={className}
         >
           {children}

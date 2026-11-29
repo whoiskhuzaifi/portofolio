@@ -23,10 +23,10 @@ export default function About({ onNavigate }: AboutProps) {
 
     const ctx = gsap.context(() => {
       gsap.from(".about-reveal", {
-        y: 40,
+        y: 38,
         opacity: 0,
         stagger: 0.1,
-        duration: 0.9,
+        duration: 0.85,
         ease: "power3.out",
         scrollTrigger: {
           trigger: section,
@@ -36,20 +36,20 @@ export default function About({ onNavigate }: AboutProps) {
       });
 
       gsap.from(".about-fact-card", {
-        y: 24,
+        y: 26,
         opacity: 0,
         stagger: 0.06,
-        duration: 0.7,
+        duration: 0.72,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".about-facts-grid",
-          start: "top 85%",
+          start: "top 86%",
           once: true,
         },
       });
 
       gsap.to(".about-parallax-orb", {
-        yPercent: -24,
+        yPercent: -26,
         ease: "none",
         scrollTrigger: {
           trigger: section,
@@ -68,82 +68,116 @@ export default function About({ onNavigate }: AboutProps) {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative overflow-hidden border-t border-white/[0.06] bg-[#050505] py-28 md:py-36"
+      className="section-seam relative overflow-hidden bg-base-100 py-28 md:py-36"
     >
-      {/* Parallax Red Decorative Glow */}
+      {/* Parallax Atmospheric Crimson Glow */}
       <div
         aria-hidden="true"
-        className="about-parallax-orb pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-[#FF2020]/10 blur-[130px]"
+        className="about-parallax-orb pointer-events-none absolute -left-32 top-24 h-[420px] w-[420px] rounded-full bg-primary/12 blur-[140px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/2 h-[1px] w-1/3 bg-gradient-to-l from-[#FF2020]/40 to-transparent"
+        className="pointer-events-none absolute right-0 top-1/2 h-[1px] w-1/3 bg-gradient-to-l from-primary/45 to-transparent"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
-        {/* Section Header */}
-        <div className="about-reveal mb-16 flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <span className="font-mono-tech text-xs tracking-[0.34em] text-[#FF3333] uppercase">
-              02 / ABOUT ME — WHO AM I?
-            </span>
-            <span className="h-[1px] w-16 bg-gradient-to-r from-[#FF2020] to-transparent" />
+        {/* Editorial Chapter Header */}
+        <div className="about-reveal mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="badge badge-soft badge-primary rounded-full font-mono-tech text-[10px] tracking-[0.28em] uppercase">
+                02 / ABOUT ME
+              </span>
+              <span className="h-[1px] w-14 bg-gradient-to-r from-primary to-transparent" />
+              <span className="font-mono-tech text-[10px] tracking-[0.26em] text-base-content/50 uppercase">
+                WHO AM I?
+              </span>
+            </div>
+            <h2
+              id="about-heading"
+              className="mt-4 font-display text-[clamp(2.35rem,6.4vw,5.25rem)] font-extrabold leading-[0.94] tracking-tighter text-base-content"
+            >
+              BEYOND THE{" "}
+              <span className="ghost-red block sm:inline">ORDINARY</span>
+            </h2>
           </div>
-          <h2
-            id="about-heading"
-            className="font-display text-[clamp(2.35rem,6.5vw,5.25rem)] font-extrabold leading-[0.94] tracking-tighter text-[#F5F5F5]"
-          >
-            BEYOND THE{" "}
-            <span className="ghost-red block sm:inline">ORDINARY</span>
-          </h2>
+
+          <p className="max-w-xs font-mono-tech text-[11px] leading-relaxed tracking-[0.14em] text-base-content/55 uppercase">
+            Perpaduan perspektif pendidikan kewarganegaraan dan semangat eksplorasi teknologi.
+          </p>
         </div>
 
-        {/* Split Cinematic Editorial Layout */}
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Sticky Holographic Card */}
+        {/* Asymmetric Dossier Layout */}
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Sticky Holographic 3D Profile Dossier */}
           <div className="about-reveal lg:sticky lg:top-28 lg:col-span-5">
             <ProfileCard
               onConnectClick={() => {
                 if (onNavigate) onNavigate("#contact");
-                else document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                else
+                  document
+                    .getElementById("contact")
+                    ?.scrollIntoView({ behavior: "smooth" });
               }}
             />
           </div>
 
-          {/* Right Narrative + Structured Public Profile */}
-          <div className="flex flex-col gap-10 lg:col-span-7">
-            {/* Editorial Story Paragraphs */}
-            <div className="flex flex-col gap-6">
-              {ABOUT_PARAGRAPHS.map((paragraph, idx) => (
-                <BlurText
-                  key={idx}
-                  text={paragraph}
-                  delay={18}
-                  stepDuration={0.26}
-                  className={
-                    idx === 0
-                      ? "text-xl sm:text-2xl font-medium leading-[1.6] text-[#F5F5F5]/90"
-                      : idx === ABOUT_PARAGRAPHS.length - 1
-                        ? "border-l-2 border-[#FF2020] pl-5 text-lg sm:text-xl font-medium leading-relaxed text-[#F5F5F5]"
-                        : "text-base sm:text-lg font-light leading-[1.8] text-[#F5F5F5]/65"
-                  }
-                />
-              ))}
+          {/* Right Narrative + Bento Identity Grid */}
+          <div className="flex flex-col gap-8 lg:col-span-7">
+            {/* Editorial Narrative Glass Container */}
+            <div className="glass-panel relative overflow-hidden rounded-3xl p-7 sm:p-10">
+              <span
+                aria-hidden="true"
+                className="absolute bottom-8 left-0 top-8 w-[2px] bg-gradient-to-b from-transparent via-primary to-transparent shadow-[0_0_16px_#ff003c]"
+              />
+
+              <div className="flex flex-col gap-6">
+                {ABOUT_PARAGRAPHS.map((paragraph, idx) => (
+                  <BlurText
+                    key={idx}
+                    text={paragraph}
+                    delay={16}
+                    stepDuration={0.25}
+                    className={
+                      idx === 0
+                        ? "text-xl font-medium leading-[1.62] text-base-content sm:text-2xl"
+                        : idx === ABOUT_PARAGRAPHS.length - 1
+                          ? "rounded-2xl border border-primary/30 bg-primary/10 px-5 py-4 text-lg font-medium leading-relaxed text-white shadow-[0_0_28px_rgba(255,0,60,0.12)] sm:text-xl"
+                          : "text-base font-light leading-[1.82] text-base-content/72 sm:text-lg"
+                    }
+                  />
+                ))}
+              </div>
             </div>
 
-            {/* Structured Identity Specifications */}
-            <div className="about-facts-grid grid grid-cols-1 gap-3.5 pt-4 sm:grid-cols-2">
+            <div className="divider divider-start my-1 font-mono-tech text-[10px] tracking-[0.3em] text-primary uppercase">
+              PUBLIC PROFILE MATRIX
+            </div>
+
+            {/* Structured Bento Identity Specifications */}
+            <div className="about-facts-grid grid grid-cols-1 gap-4 sm:grid-cols-2">
               {PROFILE_FACTS.map((fact) => (
                 <div
                   key={fact.label}
-                  className="about-fact-card group rounded-2xl border border-white/[0.08] bg-[#0D0D0D]/80 p-5 transition-all duration-300 hover:border-[#FF2020]/50 hover:bg-[#140707]/60"
+                  className="about-fact-card card card-border neon-border-hover group relative overflow-hidden rounded-2xl border-white/[0.08] bg-base-200/85"
                 >
-                  <p className="font-mono-tech text-[10px] tracking-[0.28em] text-[#FF3333] uppercase">
-                    {fact.label}
-                  </p>
-                  <p className="mt-2 text-sm sm:text-base font-medium leading-snug text-[#F5F5F5]">
-                    {fact.value}
-                  </p>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-primary to-accent transition-transform duration-500 group-hover:scale-x-100"
+                  />
+                  <div className="card-body p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-tech text-[10px] tracking-[0.26em] text-primary uppercase">
+                        {fact.label}
+                      </span>
+                      <span className="font-mono-tech text-[9px] tracking-[0.2em] text-base-content/35">
+                        {fact.code}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-sm font-medium leading-snug text-base-content sm:text-base">
+                      {fact.value}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>

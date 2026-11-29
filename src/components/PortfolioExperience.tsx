@@ -37,7 +37,7 @@ export default function PortfolioExperience() {
     setHeroReady(true);
     window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 150);
+    }, 160);
   }, []);
 
   useEffect(() => {
@@ -50,7 +50,7 @@ export default function PortfolioExperience() {
     }
 
     const lenis = new Lenis({
-      lerp: 0.095,
+      lerp: 0.09,
       smoothWheel: true,
       wheelMultiplier: 1,
     });
@@ -93,7 +93,7 @@ export default function PortfolioExperience() {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target as HTMLElement, {
         offset: 0,
-        duration: 1.25,
+        duration: 1.2,
       });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
@@ -102,7 +102,7 @@ export default function PortfolioExperience() {
 
   const handleBackToTop = useCallback(() => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { duration: 1.35 });
+      lenisRef.current.scrollTo(0, { duration: 1.3 });
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -110,49 +110,49 @@ export default function PortfolioExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Section 01: Cinematic Preloader */}
+      {/* Cinematic Boot Preloader */}
       <Preloader onComplete={handlePreloaderComplete} />
 
-      {/* Atmospheric Film Grain, Vignette & WebGL Three.js Particles */}
+      {/* Atmospheric WebGL 3D Field, Film Grain, Vignette & Progressive Bottom Fade */}
       <AtmosphericCanvas />
       <div className="grain-overlay" aria-hidden="true" />
       <div className="vignette-overlay" aria-hidden="true" />
       <div ref={bottomBlurRef} className="bottom-blur" aria-hidden="true" />
 
-      {/* Desktop Custom Cursor & Scroll Progress Bar */}
+      {/* Lightweight Interactive Reticle Cursor & Top Laser Progress */}
       <Cursor />
       <ScrollProgress />
 
-      {/* Minimalist Transparent Navbar */}
+      {/* Adaptive Glassmorphic DaisyUI Navbar + Mobile Quick Dock */}
       <Navbar onNavigate={handleNavigate} />
 
-      {/* Main Storytelling Chapters */}
+      {/* Main 9-Chapter Storytelling Architecture */}
       <main id="main-content" className="relative z-10">
-        {/* Section 02: Hero — The Introduction */}
+        {/* 1. Hero Section */}
         <Hero ready={heroReady} onNavigate={handleNavigate} />
 
-        {/* Section 03: About Me — Who Am I? */}
+        {/* 2. About Me */}
         <About onNavigate={handleNavigate} />
 
-        {/* Section 04: Education — Academic Identity */}
+        {/* 3. Academic Journey */}
         <Education />
 
-        {/* Section 05: My Journey — Technology Restart */}
+        {/* 4. My Journey in Technology */}
         <Journey />
 
-        {/* Section 06: Skills & Interests */}
+        {/* 5. Skills & Interests */}
         <Skills />
 
-        {/* Section 07: Selected Projects — My Works */}
+        {/* 6. Projects */}
         <Works />
 
-        {/* Section 08: Website Development — Built With AI */}
+        {/* 7. Tech Stack & Built with AI */}
         <DevJournal />
 
-        {/* Section 09: Contact Me */}
+        {/* 8. Contact */}
         <Contact />
 
-        {/* Section 10: Final Chapter — Special Thanks */}
+        {/* 9. Special Thanks */}
         <div ref={footerWrapRef}>
           <SpecialThanks onBackToTop={handleBackToTop} />
         </div>

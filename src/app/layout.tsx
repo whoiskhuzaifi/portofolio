@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Inter,
   JetBrains_Mono,
   Playfair_Display,
+  Space_Grotesk,
   Syne,
 } from "next/font/google";
 import "./globals.css";
@@ -15,10 +15,10 @@ const syne = Syne({
   display: "swap",
 });
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-inter",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -38,8 +38,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FF2020",
+  themeColor: "#ff003c",
   colorScheme: "dark",
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -57,8 +58,9 @@ export const metadata: Metadata = {
     "Pendidikan Pancasila dan Kewarganegaraan",
     "FKIP UNPAM",
     "Technology Enthusiast",
-    "Cinematic Portfolio",
+    "Cinematic Futuristic Portfolio",
     "Next.js Portfolio",
+    "DaisyUI",
   ],
   authors: [{ name: SITE_CONFIG.owner, url: SITE_CONFIG.siteUrl }],
   creator: SITE_CONFIG.owner,
@@ -156,7 +158,8 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${syne.variable} ${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+      data-theme="obsidian-crimson"
+      className={`${syne.variable} ${spaceGrotesk.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <link
@@ -170,10 +173,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#050505] text-[#F5F5F5] antialiased selection:bg-[#FF2020] selection:text-[#050505]">
+      <body className="antialiased selection:bg-primary selection:text-primary-content">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-[#FF2020] focus:px-4 focus:py-2 focus:font-mono-tech focus:text-xs focus:font-bold focus:text-[#050505]"
+          className="btn btn-primary btn-sm sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] font-mono-tech text-xs uppercase"
         >
           Skip to main content
         </a>

@@ -1,31 +1,28 @@
 .pc-card-wrapper {
   --pointer-x: 50%;
   --pointer-y: 50%;
-  --background-x: 50%;
-  --background-y: 50%;
-  --pointer-from-center: 0;
   --rotate-x: 0deg;
   --rotate-y: 0deg;
-  --behind-glow-color: rgba(255, 32, 32, 0.38);
-  perspective: 900px;
+  --behind-glow-color: rgba(255, 0, 60, 0.42);
+  perspective: 960px;
   position: relative;
   transform: translate3d(0, 0, 0.1px);
 }
 
 .pc-behind {
   position: absolute;
-  inset: -16px;
+  inset: -18px;
   z-index: 0;
   pointer-events: none;
-  border-radius: 32px;
+  border-radius: 34px;
   background: radial-gradient(
     circle at var(--pointer-x) var(--pointer-y),
     var(--behind-glow-color) 0%,
-    rgba(101, 0, 0, 0.18) 38%,
-    transparent 70%
+    rgba(107, 0, 26, 0.22) 40%,
+    transparent 72%
   );
-  filter: blur(28px);
-  opacity: 0.85;
+  filter: blur(30px);
+  opacity: 0.88;
   transition: opacity 0.35s ease;
 }
 
@@ -35,7 +32,7 @@
   transform: rotateX(var(--rotate-y)) rotateY(var(--rotate-x));
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pc-card-shell.active {
@@ -45,20 +42,20 @@
 .pc-card {
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 32, 32, 0.28);
-  background: linear-gradient(155deg, #0f0708 0%, #070707 52%, #140406 100%);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 0, 60, 0.32);
+  background: linear-gradient(155deg, #16050c 0%, #08080c 52%, #1a040d 100%);
   box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.85),
-    0 0 36px rgba(255, 32, 32, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 26px 76px rgba(0, 0, 0, 0.88),
+    0 0 42px rgba(255, 0, 60, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .pc-inside {
   position: relative;
   background-image:
-    linear-gradient(rgba(255, 32, 32, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 32, 32, 0.055) 1px, transparent 1px);
+    linear-gradient(rgba(255, 0, 60, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 60, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -69,9 +66,9 @@
   pointer-events: none;
   background: radial-gradient(
     circle at var(--pointer-x) var(--pointer-y),
-    rgba(255, 51, 51, 0.22) 0%,
-    rgba(255, 32, 32, 0.05) 35%,
-    transparent 65%
+    rgba(255, 92, 138, 0.24) 0%,
+    rgba(255, 0, 60, 0.08) 36%,
+    transparent 66%
   );
   mix-blend-mode: screen;
 }

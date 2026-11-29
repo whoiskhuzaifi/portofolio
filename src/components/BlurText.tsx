@@ -20,14 +20,16 @@ interface WordSegment {
 
 export default function BlurText({
   text = "",
-  delay = 22,
+  delay = 20,
   className = "",
   direction = "bottom",
   stepDuration = 0.28,
   animateOnMount = false,
 }: BlurTextProps) {
   const prefersReduced = useReducedMotion();
-  const [inView, setInView] = useState(animateOnMount || Boolean(prefersReduced));
+  const [inView, setInView] = useState(
+    animateOnMount || Boolean(prefersReduced)
+  );
   const ref = useRef<HTMLParagraphElement | null>(null);
 
   const segments = useMemo<WordSegment[]>(() => {
@@ -43,7 +45,9 @@ export default function BlurText({
         currentItalic = true;
       }
 
-      const trailingMatch = cleanWord.match(/^(.*?)\*([.,/#!$%^&*;:{}=\-_`~()]*)$/);
+      const trailingMatch = cleanWord.match(
+        /^(.*?)\*([.,/#!$%^&*;:{}=\-_`~()]*)$/
+      );
       if (trailingMatch) {
         cleanWord = trailingMatch[1];
         punctuation = trailingMatch[2];
@@ -82,7 +86,9 @@ export default function BlurText({
         {segments.map((segment, index) => (
           <span key={index}>
             {segment.isItalic ? (
-              <span className="font-serif italic text-[#F5F5F5]">{segment.word}</span>
+              <span className="font-serif italic text-primary/95">
+                {segment.word}
+              </span>
             ) : (
               segment.word
             )}
@@ -102,7 +108,7 @@ export default function BlurText({
           initial={{
             filter: "blur(8px)",
             opacity: 0,
-            y: direction === "top" ? -18 : 18,
+            y: direction === "top" ? -16 : 16,
           }}
           animate={
             inView
@@ -110,7 +116,7 @@ export default function BlurText({
               : {
                   filter: "blur(8px)",
                   opacity: 0,
-                  y: direction === "top" ? -18 : 18,
+                  y: direction === "top" ? -16 : 16,
                 }
           }
           transition={{
@@ -120,7 +126,9 @@ export default function BlurText({
           }}
         >
           {segment.isItalic ? (
-            <span className="font-serif italic text-[#F5F5F5]">{segment.word}</span>
+            <span className="font-serif italic text-white drop-shadow-[0_0_16px_rgba(255,0,60,0.45)]">
+              {segment.word}
+            </span>
           ) : (
             segment.word
           )}
