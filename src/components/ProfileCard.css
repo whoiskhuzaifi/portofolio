@@ -1,29 +1,35 @@
 .pc-card-wrapper {
   --pointer-x: 50%;
   --pointer-y: 50%;
+  --background-x: 50%;
+  --background-y: 50%;
+  --pointer-from-center: 0;
   --rotate-x: 0deg;
   --rotate-y: 0deg;
-  --behind-glow-color: rgba(56, 189, 248, 0.42);
-  perspective: 1000px;
+  --card-opacity: 0;
+  --card-radius: 28px;
+  perspective: 1100px;
   position: relative;
   transform: translate3d(0, 0, 0.1px);
 }
 
+/* Reactive Ambient Holographic Back Glow */
 .pc-behind {
   position: absolute;
-  inset: -18px;
+  inset: -24px;
   z-index: 0;
   pointer-events: none;
-  border-radius: 34px;
+  border-radius: 36px;
   background: radial-gradient(
-    circle at var(--pointer-x) var(--pointer-y),
-    var(--behind-glow-color) 0%,
-    rgba(37, 99, 235, 0.24) 40%,
-    transparent 74%
+    farthest-side circle at var(--pointer-x) var(--pointer-y),
+    rgba(6, 182, 212, 0.45) 0%,
+    rgba(37, 99, 235, 0.34) 36%,
+    rgba(99, 102, 241, 0.24) 62%,
+    transparent 82%
   );
-  filter: blur(34px);
-  opacity: 0.85;
-  transition: opacity 0.35s ease;
+  filter: blur(42px);
+  opacity: calc(0.55 + var(--card-opacity) * 0.45);
+  transition: opacity 0.4s ease;
 }
 
 .pc-card-shell {
@@ -32,52 +38,123 @@
   transform: rotateX(var(--rotate-y)) rotateY(var(--rotate-x));
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.pc-card-shell.active {
-  transition: none;
 }
 
 .pc-card {
   position: relative;
+  width: 100%;
+  aspect-ratio: 0.72;
+  border-radius: var(--card-radius);
   overflow: hidden;
-  border-radius: 28px;
-  border: 1px solid rgba(56, 189, 248, 0.34);
+  border: 1px solid rgba(148, 197, 255, 0.28);
   background: linear-gradient(
-    152deg,
-    rgba(19, 36, 74, 0.62) 0%,
-    rgba(5, 10, 24, 0.86) 54%,
-    rgba(8, 28, 58, 0.72) 100%
+    155deg,
+    #0e1b38 0%,
+    #080d1e 48%,
+    #0d1430 100%
   );
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
   box-shadow:
-    0 28px 78px rgba(0, 0, 0, 0.88),
-    0 0 46px rgba(37, 99, 235, 0.22),
-    inset 0 1px 0 rgba(248, 250, 252, 0.3),
-    inset 1px 0 0 rgba(56, 189, 248, 0.18);
+    0 28px 80px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(37, 99, 235, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.pc-inside {
-  position: relative;
+.pc-card-wrapper:hover .pc-card {
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.9),
+    0 0 60px rgba(37, 99, 235, 0.38),
+    0 0 28px rgba(6, 182, 212, 0.26),
+    inset 0 1px 0 rgba(224, 242, 254, 0.45);
+}
+
+/* Subtle architectural grid texture inside card */
+.pc-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
+  opacity: 0.65;
 }
 
+/* Iridescent Holographic Foil Sheen (Cyan / Electric Blue / Indigo / Violet) */
+.pc-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    repeating-linear-gradient(
+      118deg,
+      rgba(6, 182, 212, 0.52) 0%,
+      rgba(56, 189, 248, 0.48) 14%,
+      rgba(37, 99, 235, 0.56) 28%,
+      rgba(99, 102, 241, 0.54) 42%,
+      rgba(168, 85, 247, 0.46) 56%,
+      rgba(56, 189, 248, 0.52) 70%,
+      rgba(6, 182, 212, 0.46) 85%,
+      rgba(99, 102, 241, 0.52) 100%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--pointer-x) var(--pointer-y),
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(56, 189, 248, 0.32) 32%,
+      rgba(79, 70, 229, 0.14) 60%,
+      transparent 82%
+    );
+  background-size: 260% 260%, 100% 100%;
+  background-position: var(--background-x) var(--background-y), center;
+  mix-blend-mode: color-dodge;
+  opacity: calc(0.14 + var(--card-opacity) * 0.48);
+  transition: opacity 0.35s ease;
+}
+
+/* Specular Cursor Glare Highlight */
 .pc-glare {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 5;
   pointer-events: none;
+  border-radius: inherit;
   background: radial-gradient(
-    circle at var(--pointer-x) var(--pointer-y),
-    rgba(186, 230, 253, 0.26) 0%,
-    rgba(56, 189, 248, 0.12) 32%,
-    rgba(37, 99, 235, 0.06) 52%,
-    transparent 70%
+    farthest-corner circle at var(--pointer-x) var(--pointer-y),
+    rgba(224, 242, 254, 0.42) 0%,
+    rgba(56, 189, 248, 0.16) 26%,
+    rgba(99, 102, 241, 0.08) 52%,
+    transparent 74%
   );
   mix-blend-mode: screen;
+  opacity: calc(0.2 + var(--card-opacity) * 0.8);
+  transition: opacity 0.3s ease;
+}
+
+/* Holographic Rim Specular Border */
+.pc-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(224, 242, 254, 0.52) 0%,
+    rgba(56, 189, 248, 0.45) 26%,
+    rgba(37, 99, 235, 0.14) 55%,
+    rgba(129, 140, 248, 0.52) 82%,
+    rgba(6, 182, 212, 0.58) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: calc(0.5 + var(--card-opacity) * 0.5);
+  transition: opacity 0.35s ease;
 }

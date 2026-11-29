@@ -1,111 +1,90 @@
-export interface NavLink {
+export interface NavItem {
+  id: string;
   label: string;
   href: string;
-  chapter: string;
 }
 
-export interface HeroMetric {
-  id: string;
+export interface AboutStat {
   value: number;
-  pad?: number;
-  suffix?: string;
+  suffix: string;
   label: string;
-  detail: string;
 }
 
-export interface ProfileFact {
-  code: string;
-  label: string;
-  value: string;
-}
+export type ToolIconKey =
+  | "vscode"
+  | "nextjs"
+  | "react"
+  | "typescript"
+  | "javascript"
+  | "tailwind"
+  | "threejs"
+  | "framer"
+  | "gsap"
+  | "github"
+  | "security"
+  | "vercel";
 
-export interface AcademicEmblem {
+export interface ToolItem {
   id: string;
-  title: string;
-  subtitle: string;
-  logo: string;
-  alt: string;
-  tag: string;
-  code: string;
-  detail: string;
+  name: string;
+  category: string;
+  iconKey: ToolIconKey;
+  accentHex: string;
 }
 
-export interface TimelineChapter {
+export interface ProjectItem {
   id: string;
-  index: string;
-  era: string;
-  title: string;
-  description: string;
-  statusTag: string;
-  signalLabel: string;
-}
-
-export interface SkillPillar {
   number: string;
   title: string;
   subtitle: string;
+  category: string;
+  platform: "YouTube" | "Instagram Reel" | "Web App" | "GitHub";
   description: string;
-  iconKey: "cpu" | "shield" | "book";
-  tags: string[];
-  focusNote: string;
-}
-
-export interface ProjectWork {
-  id: string;
-  code: string;
-  title: string;
-  course: string;
-  platform: "YouTube" | "Instagram Reel";
-  description: string;
+  details: string;
+  techStack: string[];
   url: string;
+  ctaLabel: string;
   youtubeId?: string;
   thumbnailUrl?: string;
-  aspectLabel: string;
-  formatTag: string;
-}
-
-export type TechGroup = "CORE" | "STYLING" | "MOTION & 3D" | "PLATFORM";
-
-export interface TechStackItem {
-  name: string;
-  category: string;
-  group: TechGroup;
-  description: string;
-  role: string;
-  command: string;
-}
-
-export interface DevProcessStep {
-  step: string;
-  title: string;
-  phase: string;
+  emblemUrl?: string;
+  accentColor: string;
+  gradient: string;
+  buildSteps?: string[];
 }
 
 export interface SocialLink {
   name: string;
   handle: string;
   url: string;
-  iconKey: "instagram" | "facebook" | "x" | "threads" | "github";
-  tag: string;
+  iconKey: "github" | "instagram" | "x" | "threads" | "facebook" | "mail";
 }
 
 export const SITE_CONFIG = {
+  brand: "Portofolio",
   owner: "Utsman Khuzaifi Abdillah",
-  shortName: "KHUZAIFI",
-  title: "Utsman Khuzaifi Abdillah — Personal Portfolio.",
+  displayName: "Utsman Khuzaifi",
+  handle: "@whoiskhuzaifi",
+  role: "PPKn Student · Tech & IT Explorer",
+  statusText: "Online",
+  heroQuote: "Belajar teknologi adalah perjalanan tanpa batas.",
+  heroDescription:
+    "Mahasiswa Pendidikan Pancasila dan Kewarganegaraan di Universitas Pamulang asal Jakarta dengan latar belakang ilmu agama dan ketertarikan pada dunia IT, web development, serta eksplorasi bug hunting.",
+  cvPath: "/CV-Utsman-Khuzaifi-Abdillah.pdf",
+  cvFilename: "CV-Utsman-Khuzaifi-Abdillah.pdf",
+  email: "khuzaifiiiiganz@gmail.com",
+  altEmail: "zeviekhuzaifi@gmail.com",
+  whatsappDisplay: "+62 851-5160-8300",
+  whatsappUrl: "https://wa.me/6285151608300",
+  location: "Jakarta Barat, DKI Jakarta",
+  university: "Universitas Pamulang",
+  faculty: "Fakultas Keguruan dan Ilmu Pendidikan",
+  prodi: "Pendidikan Pancasila dan Kewarganegaraan (PPKn)",
+  title: "Utsman Khuzaifi Abdillah — Portofolio",
   description:
-    "Personal portfolio of Utsman Khuzaifi Abdillah, a PPKn student at Universitas Pamulang with an interest in technology, IT, and creative digital experiences.",
-  role: "PPKn STUDENT | TECHNOLOGY ENTHUSIAST",
-  rotatingRoles: [
-    "PPKn STUDENT · UNPAM",
-    "TECHNOLOGY ENTHUSIAST",
-    "IT & BUG HUNTING EXPLORER",
-    "CONTINUOUS LEARNER",
-  ],
-  quote: "Exploring Knowledge, Technology, and Creativity.",
-  location: "Jakarta, Indonesia",
+    "Portofolio interaktif Utsman Khuzaifi Abdillah — Mahasiswa PPKn Universitas Pamulang dengan fokus eksplorasi IT, web development, bug hunting, dan karya animasi edukatif.",
   siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL || "https://portofolio-gamma-gules-59.vercel.app",
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://portofolio-gamma-gules-59.vercel.app",
   assets: {
     portrait: "/assets/khuzaifi.png",
     unpamLogo: "/assets/unpam.jpeg",
@@ -113,372 +92,271 @@ export const SITE_CONFIG = {
   },
 } as const;
 
-export const NAV_LINKS: NavLink[] = [
-  { label: "About", href: "#about", chapter: "02" },
-  { label: "Academic", href: "#education", chapter: "03" },
-  { label: "Journey", href: "#journey", chapter: "04" },
-  { label: "Skills", href: "#skills", chapter: "05" },
-  { label: "Projects", href: "#works", chapter: "06" },
-  { label: "Tech Stack", href: "#dev-journal", chapter: "07" },
-  { label: "Contact", href: "#contact", chapter: "08" },
-];
-
-export const HERO_METRICS: HeroMetric[] = [
-  {
-    id: "origin-year",
-    value: 2015,
-    label: "TECH ORIGIN",
-    detail: "Awal mengenal IT sejak 4 SD",
-  },
-  {
-    id: "academic-works",
-    value: 4,
-    pad: 2,
-    label: "ACADEMIC WORKS",
-    detail: "Video & animasi edukasi",
-  },
-  {
-    id: "tech-modules",
-    value: 11,
-    pad: 2,
-    label: "TECH STACK",
-    detail: "Terverifikasi di codebase",
-  },
-  {
-    id: "build-phases",
-    value: 9,
-    pad: 2,
-    label: "BUILD PHASES",
-    detail: "Dari audit hingga launch",
-  },
-];
-
-export const PROFILE_FACTS: ProfileFact[] = [
-  { code: "ID.01", label: "Nama", value: "Utsman Khuzaifi Abdillah" },
-  { code: "ID.02", label: "Status", value: "Mahasiswa" },
-  { code: "ID.03", label: "Universitas", value: "Universitas Pamulang" },
-  { code: "ID.04", label: "Fakultas", value: "Fakultas Keguruan dan Ilmu Pendidikan" },
-  {
-    code: "ID.05",
-    label: "Program Studi",
-    value: "Pendidikan Pancasila dan Kewarganegaraan (PPKn)",
-  },
-  { code: "ID.06", label: "Lokasi", value: "Jakarta, Indonesia" },
+export const NAV_ITEMS: NavItem[] = [
+  { id: "home", label: "Home", href: "#home" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "project", label: "Project", href: "#project" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 export const ABOUT_PARAGRAPHS: string[] = [
-  "Saya merupakan mahasiswa *Pendidikan* *Pancasila* *dan* *Kewarganegaraan* yang memiliki ketertarikan pada dunia *teknologi* *informasi*.",
-  "Sejak kelas 4 SD, sekitar tahun *2015*, saya mulai mengenal dan mempelajari dunia teknologi. Setelah lulus SD, perjalanan belajar teknologi saya sempat terhenti.",
-  "Ketika memasuki dunia perkuliahan, saya memutuskan untuk *kembali* *mempelajari* *teknologi* dari awal dengan pengetahuan yang masih terbatas.",
-  "Meskipun saya mengambil program studi PPKn, saya ingin mengembangkan kemampuan di bidang teknologi sebagai *keahlian* *tambahan*.",
-  "Bagi saya, *belajar* merupakan proses yang tidak memiliki batas.",
+  "Saya *Utsman* *Khuzaifi* *Abdillah*, anak laki-laki satu-satunya dari empat bersaudara dan mahasiswa aktif Program Studi *Pendidikan* *Pancasila* *dan* *Kewarganegaraan* di *Universitas* *Pamulang*, Jakarta.",
+  "Saya memiliki latar belakang ilmu *agama* serta ketertarikan kuat pada dunia *IT* dan *bug* *hunting*. Perkenalan pertama saya dengan dunia teknologi dimulai sejak kelas 4 SD pada tahun *2015*, sebelum sempat berhenti selepas lulus SD.",
+  "Kini di bangku perkuliahan, saya memutuskan untuk kembali *belajar* *IT* *dari* *awal* secara bertahap sebagai keahlian sampingan — memadukan nilai karakter, rasa ingin tahu, dan kreativitas digital.",
 ];
 
-export const ACADEMIC_EMBLEMS: AcademicEmblem[] = [
-  {
-    id: "unpam",
-    title: "Universitas Pamulang",
-    subtitle: "Fakultas Keguruan dan Ilmu Pendidikan",
-    logo: "/assets/unpam.jpeg",
-    alt: "Logo resmi Universitas Pamulang",
-    tag: "INSTITUTION",
-    code: "ACAD // 01",
-    detail: "Identitas resmi perguruan tinggi tempat saya menempuh pendidikan sarjana.",
-  },
-  {
-    id: "ppkn",
-    title: "Program Studi PPKn",
-    subtitle: "Pendidikan Pancasila dan Kewarganegaraan",
-    logo: "/assets/ppkn.jpeg",
-    alt: "Logo Program Studi Pendidikan Pancasila dan Kewarganegaraan Universitas Pamulang",
-    tag: "DEPARTMENT",
-    code: "ACAD // 02",
-    detail: "Program studi di bawah naungan FKIP Universitas Pamulang.",
-  },
+export const ABOUT_STATS: AboutStat[] = [
+  { value: 5, suffix: "+", label: "Project Finished" },
+  { value: 2, suffix: "+", label: "Years of Experience" },
 ];
 
-export const JOURNEY_CHAPTERS: TimelineChapter[] = [
-  {
-    id: "beginning",
-    index: "01",
-    era: "2015",
-    title: "2015 — THE BEGINNING",
-    description: "Mulai mempelajari teknologi informasi sejak kelas 4 SD.",
-    statusTag: "ORIGIN SIGNAL",
-    signalLabel: "INIT // ELEMENTARY",
-  },
-  {
-    id: "pause",
-    index: "02",
-    era: "INTERMISSION",
-    title: "THE PAUSE",
-    description: "Setelah lulus SD, perjalanan belajar teknologi sempat terhenti.",
-    statusTag: "STANDBY MODE",
-    signalLabel: "HOLD // PAUSED",
-  },
-  {
-    id: "restart",
-    index: "03",
-    era: "UNIVERSITY",
-    title: "THE RESTART",
-    description:
-      "Saat memasuki perkuliahan, memutuskan untuk memulai kembali belajar teknologi dari dasar.",
-    statusTag: "REBOOT SEQUENCE",
-    signalLabel: "SYNC // ACTIVE",
-  },
-  {
-    id: "future",
-    index: "04",
-    era: "ONWARD",
-    title: "THE FUTURE",
-    description:
-      "Terus mengembangkan kemampuan di bidang teknologi, programming, dan cybersecurity.",
-    statusTag: "CONTINUOUS EVOLUTION",
-    signalLabel: "NEXT // HORIZON",
-  },
-];
+export const ABOUT_TAGLINE =
+  "Working with heart, driven by curiosity, grounded in values.";
 
-export const SKILLS_MARQUEE_ITEMS: string[] = [
-  "TECHNOLOGY",
-  "INFORMATION SYSTEMS",
-  "IT & CYBERSECURITY",
-  "BUG HUNTING EXPLORATION",
-  "RELIGIOUS KNOWLEDGE",
-  "PENDIDIKAN PANCASILA & KEWARGANEGARAAN",
-  "CONTINUOUS LEARNING",
-  "CREATIVE DIGITAL EXPERIENCE",
-];
-
-export const SKILL_PILLARS: SkillPillar[] = [
+export const TOOLS_LIST: ToolItem[] = [
   {
-    number: "01",
-    title: "TECHNOLOGY",
-    subtitle: "DIGITAL FOUNDATION",
-    description:
-      "Ketertarikan pada teknologi informasi dan perkembangan dunia digital.",
-    iconKey: "cpu",
-    tags: ["Information Technology", "Digital Ecosystem", "Continuous Learning"],
-    focusNote: "Mempelajari dasar-dasar teknologi secara bertahap dan konsisten.",
+    id: "vscode",
+    name: "Visual Studio Code",
+    category: "Code Editor",
+    iconKey: "vscode",
+    accentHex: "#38BDF8",
   },
   {
-    number: "02",
-    title: "IT & CYBERSECURITY",
-    subtitle: "SECURITY EXPLORATION",
-    description:
-      "Memiliki ketertarikan pada eksplorasi teknologi dan bug hunting serta terus mengembangkan pengetahuan di bidang ini.",
-    iconKey: "shield",
-    tags: ["Technology Exploration", "Bug Hunting Interest", "Foundational Security"],
-    focusNote: "Eksplorasi bertahap untuk memahami cara kerja sistem dan keamanan digital.",
+    id: "nextjs",
+    name: "Next.js",
+    category: "Framework",
+    iconKey: "nextjs",
+    accentHex: "#E2E8F0",
   },
   {
-    number: "03",
-    title: "RELIGIOUS KNOWLEDGE",
-    subtitle: "VALUES & CHARACTER",
-    description: "Memiliki latar belakang dan ketertarikan dalam ilmu agama.",
-    iconKey: "book",
-    tags: ["Religious Studies", "Values & Ethics", "Personal Foundation"],
-    focusNote: "Fondasi nilai, etika, dan prinsip yang membimbing perjalanan belajar.",
+    id: "react",
+    name: "React",
+    category: "UI Library",
+    iconKey: "react",
+    accentHex: "#38BDF8",
+  },
+  {
+    id: "typescript",
+    name: "TypeScript",
+    category: "Language",
+    iconKey: "typescript",
+    accentHex: "#3B82F6",
+  },
+  {
+    id: "javascript",
+    name: "JavaScript",
+    category: "Language",
+    iconKey: "javascript",
+    accentHex: "#60A5FA",
+  },
+  {
+    id: "tailwind",
+    name: "Tailwind CSS",
+    category: "CSS Framework",
+    iconKey: "tailwind",
+    accentHex: "#06B6D4",
+  },
+  {
+    id: "threejs",
+    name: "Three.js",
+    category: "3D & WebGL",
+    iconKey: "threejs",
+    accentHex: "#818CF8",
+  },
+  {
+    id: "framer",
+    name: "Framer Motion",
+    category: "Animation",
+    iconKey: "framer",
+    accentHex: "#6366F1",
+  },
+  {
+    id: "gsap",
+    name: "GSAP",
+    category: "Scroll Motion",
+    iconKey: "gsap",
+    accentHex: "#22D3EE",
+  },
+  {
+    id: "github",
+    name: "GitHub",
+    category: "Version Control",
+    iconKey: "github",
+    accentHex: "#93C5FD",
+  },
+  {
+    id: "security",
+    name: "Bug Hunting",
+    category: "Cybersecurity",
+    iconKey: "security",
+    accentHex: "#0EA5E9",
+  },
+  {
+    id: "vercel",
+    name: "Vercel",
+    category: "Cloud Hosting",
+    iconKey: "vercel",
+    accentHex: "#CBD5E1",
   },
 ];
 
-export const SELECTED_PROJECTS: ProjectWork[] = [
+export const PROJECTS_LIST: ProjectItem[] = [
   {
     id: "hcdt-interview-pancasila",
-    code: "PROJECT 01",
-    title: "HCDT INTERVIEW — PANCASILA",
-    course: "Mata Kuliah Pancasila",
+    number: "01",
+    title: "HCDT Interview — Pancasila",
+    subtitle: "Mata Kuliah Pancasila · YouTube",
+    category: "Documentary Interview",
     platform: "YouTube",
-    description: "Project wawancara untuk mata kuliah Pancasila.",
+    description:
+      "Project wawancara lapangan HCDT untuk mata kuliah Pendidikan Pancasila, menggali implementasi nilai Pancasila dalam kehidupan sehari-hari.",
+    details:
+      "Diproduksi sebagai tugas akademik Program Studi PPKn FKIP Universitas Pamulang. Menampilkan format wawancara dokumenter 16:9 yang dipublikasikan melalui YouTube.",
+    techStack: ["YouTube", "MK Pancasila", "Video Interview", "HCDT"],
     url: "https://youtu.be/UiROZQNfxYE",
+    ctaLabel: "Watch on YouTube",
     youtubeId: "UiROZQNfxYE",
     thumbnailUrl: "https://i.ytimg.com/vi/UiROZQNfxYE/hqdefault.jpg",
-    aspectLabel: "16:9 VIDEO INTERVIEW",
-    formatTag: "DOCUMENTARY INTERVIEW",
+    accentColor: "#2563EB",
+    gradient:
+      "linear-gradient(145deg, rgba(37, 99, 235, 0.28) 0%, rgba(9, 13, 28, 0.96) 65%)",
   },
   {
     id: "educational-animation-pancasila",
-    code: "PROJECT 02",
-    title: "EDUCATIONAL ANIMATION — PANCASILA",
-    course: "Mata Kuliah Pancasila",
+    number: "02",
+    title: "Educational Animation — Pancasila",
+    subtitle: "Mata Kuliah Pancasila · Instagram Reel",
+    category: "Educational Motion",
     platform: "Instagram Reel",
-    description: "Project animasi edukasi untuk mata kuliah Pancasila.",
+    description:
+      "Animasi edukasi visual berformat vertikal untuk menyederhanakan konsep nilai kebangsaan pada mata kuliah Pancasila.",
+    details:
+      "Dirancang agar materi kewarganegaraan mudah dipahami oleh audiens muda melalui storytelling animasi singkat di Instagram Reels.",
+    techStack: ["Instagram Reel", "MK Pancasila", "Motion Graphics"],
     url: "https://www.instagram.com/reel/DgUKVRUMnPa/",
-    aspectLabel: "9:16 MOTION REEL",
-    formatTag: "EDUCATIONAL ANIMATION",
+    ctaLabel: "Open Instagram Reel",
+    emblemUrl: "/assets/ppkn.jpeg",
+    accentColor: "#06B6D4",
+    gradient:
+      "linear-gradient(145deg, rgba(6, 182, 212, 0.28) 0%, rgba(9, 13, 28, 0.96) 65%)",
   },
   {
     id: "educational-animation-agama",
-    code: "PROJECT 03",
-    title: "EDUCATIONAL ANIMATION — AGAMA",
-    course: "Mata Kuliah Agama",
+    number: "03",
+    title: "Educational Animation — Agama",
+    subtitle: "Mata Kuliah Agama · Instagram Reel",
+    category: "Educational Motion",
     platform: "Instagram Reel",
-    description: "Project animasi edukasi untuk mata kuliah Agama.",
+    description:
+      "Project animasi edukatif bertema nilai keagamaan dan etika karakter untuk tugas HCDT mata kuliah Pendidikan Agama.",
+    details:
+      "Memadukan latar belakang keilmuan agama dengan media animasi digital modern agar pesan moral tersampaikan secara hangat dan ringkas.",
+    techStack: ["Instagram Reel", "MK Agama", "Visual Storytelling"],
     url: "https://www.instagram.com/reel/DgUJMN1Mkoe/",
-    aspectLabel: "9:16 MOTION REEL",
-    formatTag: "EDUCATIONAL ANIMATION",
+    ctaLabel: "Open Instagram Reel",
+    accentColor: "#4F46E5",
+    gradient:
+      "linear-gradient(145deg, rgba(79, 70, 229, 0.3) 0%, rgba(9, 13, 28, 0.96) 65%)",
   },
   {
     id: "educational-animation-profesi-keguruan",
-    code: "PROJECT 04",
-    title: "EDUCATIONAL ANIMATION — PROFESI KEGURUAN",
-    course: "Mata Kuliah Profesi Keguruan",
+    number: "04",
+    title: "Educational Animation — Profesi Keguruan",
+    subtitle: "Mata Kuliah Profesi Keguruan · Reel",
+    category: "Educational Motion",
     platform: "Instagram Reel",
-    description: "Project animasi edukasi untuk mata kuliah Profesi Keguruan.",
+    description:
+      "Video animasi pembelajaran yang mengulas peran, etika, dan kompetensi pendidik untuk mata kuliah Profesi Keguruan FKIP.",
+    details:
+      "Mengemas refleksi profesi guru ke dalam animasi edukasi berdurasi ringkas sebagai bagian dari portofolio akademik di Universitas Pamulang.",
+    techStack: ["Instagram Reel", "Profesi Keguruan", "FKIP UNPAM"],
     url: "https://www.instagram.com/reel/DgUHnu6MPxi/",
-    aspectLabel: "9:16 MOTION REEL",
-    formatTag: "EDUCATIONAL ANIMATION",
-  },
-];
-
-export const TECH_STACK_JOURNAL: TechStackItem[] = [
-  {
-    name: "NEXT.JS",
-    category: "Framework",
-    group: "CORE",
-    description: "Framework React untuk membangun struktur dan halaman website.",
-    role: "App Router, SEO Metadata, Image Optimization",
-    command: "next build // Next.js 15 App Router",
+    ctaLabel: "Open Instagram Reel",
+    emblemUrl: "/assets/unpam.jpeg",
+    accentColor: "#38BDF8",
+    gradient:
+      "linear-gradient(145deg, rgba(56, 189, 248, 0.26) 0%, rgba(9, 13, 28, 0.96) 65%)",
   },
   {
-    name: "REACT",
-    category: "UI Library",
-    group: "CORE",
-    description: "Library untuk membangun antarmuka menggunakan komponen.",
-    role: "Modular Interactive UI Architecture (React 19)",
-    command: "react@19 // Interactive Component Tree",
-  },
-  {
-    name: "TYPESCRIPT",
-    category: "Language",
-    group: "CORE",
-    description: "Bahasa pemrograman untuk memberikan sistem tipe pada kode JavaScript.",
-    role: "Strict Type Safety across Components & Data",
-    command: "tsc --noEmit // Strict Type Verification",
-  },
-  {
-    name: "TAILWIND CSS",
-    category: "Styling Engine",
-    group: "STYLING",
-    description: "Framework CSS untuk mengatur tampilan website.",
-    role: "Tailwind CSS v4 Design System & Responsive Layout",
-    command: '@import "tailwindcss"; // Utility Design System',
-  },
-  {
-    name: "DAISYUI 5",
-    category: "UI Components",
-    group: "STYLING",
+    id: "ai-cinematic-portfolio",
+    number: "05",
+    title: "Interactive 3D Portfolio (Antigravity AI)",
+    subtitle: "100% Built with AI Agent Antigravity",
+    category: "Web Architecture",
+    platform: "Web App",
     description:
-      "Component library berbasis Tailwind CSS untuk membangun elemen antarmuka dan custom theme oled-aurora.",
-    role: "OLED Aurora Theme, Liquid Glass Navbar, Cards, Stats, Timeline, Modals & Dock",
-    command: '@plugin "daisyui"; // DaisyUI 5 OLED Aurora Theme',
+      "Website portofolio ini dibangun 100% bersama AI Agent Antigravity menggunakan Next.js 15, TypeScript, Tailwind CSS v4, Three.js WebGL, Framer Motion, dan Lenis.",
+    details:
+      "Website ini menjadi dokumentasi nyata kolaborasi manusia dan AI Agent Antigravity: mulai dari merancang konsep dark aurora, menyusun komponen WebGL shader & 3D physics lanyard, mengoptimalkan performa React 19, hingga deploy otomatis ke GitHub dan Vercel.",
+    techStack: ["Next.js 15", "TypeScript", "Three.js", "Framer Motion", "Tailwind v4"],
+    url: "https://github.com/whoiskhuzaifi/portofolio",
+    ctaLabel: "View Source on GitHub",
+    accentColor: "#3B82F6",
+    gradient:
+      "linear-gradient(145deg, rgba(59, 130, 246, 0.3) 0%, rgba(9, 13, 28, 0.96) 65%)",
+    buildSteps: [
+      "Analisis profil asli (Profile.md) dan arsitektur Next.js 15 App Router + TypeScript.",
+      "Implementasi shader Aurora WebGL, 3D Tilt Holographic Card, dan 3D Verlet Physics Lanyard.",
+      "Penyusunan ChromaGrid spotlight interaktif, BlurText, CountUp, dan macOS Magnifying Dock.",
+      "Verifikasi TypeScript (tsc), production build, lalu continuous deployment via GitHub & Vercel.",
+    ],
   },
   {
-    name: "GSAP",
-    category: "Motion Engine",
-    group: "MOTION & 3D",
+    id: "it-bughunting-lab",
+    number: "06",
+    title: "IT & Bug Hunting Learning Lab",
+    subtitle: "Self-Taught Restart · GitHub",
+    category: "Security Exploration",
+    platform: "GitHub",
     description:
-      "Library untuk mengembangkan animasi kompleks dan scroll-triggered animation.",
-    role: "Timeline Choreography, ScrollTrigger & Horizontal Timeline",
-    command: "gsap.registerPlugin(ScrollTrigger) // Cinema Motion",
+      "Ruang belajar terbuka untuk mengasah kembali dasar pemrograman web, cara kerja sistem, dan eksplorasi keamanan digital sejak masa kuliah.",
+    details:
+      "Berawal dari ketertarikan teknologi di tahun 2015 saat 4 SD dan dilanjutkan kembali dari nol saat kuliah, repositori GitHub menjadi catatan progres belajar berkelanjutan.",
+    techStack: ["Bug Hunting", "Web Fundamentals", "Git & GitHub"],
+    url: "https://github.com/whoiskhuzaifi",
+    ctaLabel: "Explore GitHub Profile",
+    accentColor: "#6366F1",
+    gradient:
+      "linear-gradient(145deg, rgba(99, 102, 241, 0.28) 0%, rgba(9, 13, 28, 0.96) 65%)",
   },
-  {
-    name: "FRAMER MOTION",
-    category: "Interaction",
-    group: "MOTION & 3D",
-    description: "Library untuk animasi antarmuka dan interaksi.",
-    role: "Interactive Cards, Transitions & BlurText Reveals",
-    command: "<MotionConfig reducedMotion=\"user\" />",
-  },
-  {
-    name: "THREE.JS",
-    category: "WebGL 3D",
-    group: "MOTION & 3D",
-    description: "Library JavaScript untuk menampilkan visual 3D di browser.",
-    role: "Atmospheric Electric Blue & Cyan Aurora Particles & Orbital Depth Field",
-    command: "new THREE.WebGLRenderer({ alpha: true })",
-  },
-  {
-    name: "LENIS",
-    category: "Smooth Scroll",
-    group: "MOTION & 3D",
-    description: "Library untuk pengalaman smooth scrolling.",
-    role: "Frame-Locked Smooth Scrolling Synced with GSAP Ticker",
-    command: "new Lenis({ lerp: 0.09, smoothWheel: true })",
-  },
-  {
-    name: "ANTIGRAVITY + GEMINI",
-    category: "AI Engineering",
-    group: "PLATFORM",
-    description:
-      "Digunakan sebagai lingkungan pengembangan dan AI coding assistant untuk membantu menyusun, mengembangkan, dan memperbaiki kode.",
-    role: "Architecture, Redesign, Implementation, Testing & Deployment",
-    command: "antigravity // AI-Assisted Full-Stack Workflow",
-  },
-  {
-    name: "VERCEL",
-    category: "Deployment",
-    group: "PLATFORM",
-    description: "Digunakan sebagai platform deployment website.",
-    role: "Global Edge Hosting & Continuous Git Deployment",
-    command: "vercel deploy --prod // Global Edge Network",
-  },
-];
-
-export const DEV_PROCESS_STEPS: DevProcessStep[] = [
-  { step: "01", title: "Menyiapkan repository GitHub.", phase: "SETUP" },
-  { step: "02", title: "Menganalisis struktur project.", phase: "AUDIT" },
-  { step: "03", title: "Menentukan konsep desain.", phase: "DESIGN" },
-  { step: "04", title: "Menyiapkan aset visual.", phase: "ASSETS" },
-  { step: "05", title: "Mengembangkan komponen website.", phase: "BUILD" },
-  { step: "06", title: "Mengimplementasikan animasi.", phase: "MOTION" },
-  { step: "07", title: "Melakukan testing.", phase: "QA" },
-  { step: "08", title: "Menghubungkan repository dengan Vercel.", phase: "INTEGRATE" },
-  { step: "09", title: "Melakukan deployment.", phase: "LAUNCH" },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    name: "GitHub",
+    handle: "@whoiskhuzaifi",
+    url: "https://github.com/whoiskhuzaifi",
+    iconKey: "github",
+  },
   {
     name: "Instagram",
     handle: "@whoiskhuzaifi.js",
     url: "https://www.instagram.com/whoiskhuzaifi.js",
     iconKey: "instagram",
-    tag: "VISUAL & REELS",
-  },
-  {
-    name: "Facebook",
-    handle: "utsman.abdillah.3",
-    url: "https://www.facebook.com/utsman.abdillah.3",
-    iconKey: "facebook",
-    tag: "COMMUNITY",
   },
   {
     name: "X / Twitter",
     handle: "@khuzaifi_zevie",
     url: "https://x.com/khuzaifi_zevie",
     iconKey: "x",
-    tag: "THOUGHTS & TECH",
   },
   {
     name: "Threads",
     handle: "@whoiskhuzaifi.js",
     url: "https://www.threads.com/@whoiskhuzaifi.js",
     iconKey: "threads",
-    tag: "CONVERSATIONS",
   },
   {
-    name: "GitHub",
-    handle: "whoiskhuzaifi",
-    url: "https://github.com/whoiskhuzaifi",
-    iconKey: "github",
-    tag: "CODE & REPOS",
+    name: "Email",
+    handle: "khuzaifiiiiganz@gmail.com",
+    url: "mailto:khuzaifiiiiganz@gmail.com",
+    iconKey: "mail",
   },
 ];
 
-export const SPECIAL_THANKS_PARAGRAPHS: string[] = [
-  "Terima kasih untuk semuanya yang telah mendukung saya selama ini.",
-  "Terima kasih kepada Allah SWT yang telah memberikan kesempatan dan kekuatan untuk terus belajar.",
-  "Terima kasih kepada ibu saya, Ibu Masnah, yang telah mendukung saya sejak kecil hingga saat ini.",
-  "Terima kasih kepada Om Agus Maulana dan Tante Yuliana yang telah membantu membiayai pendidikan saya di Universitas Pamulang.",
-  "Terima kasih kepada teman-teman yang telah memberikan dukungan selama perjalanan ini.",
-  "Dan terima kasih kepada Fanesya yang selalu memberikan dukungan dan semangat dalam proses pembuatan website ini.",
+export const SPECIAL_THANKS_LINES: string[] = [
+  "Terima kasih kepada Allah S.W.T atas segala nikmat, kesehatan, dan kesempatan untuk terus belajar.",
+  "Terima kasih kepada Ibu Masnah Bin Haji Nimun, ibu kandung tercinta, yang selalu mendukung dari kecil hingga hari ini.",
+  "Terima kasih kepada Om Agus Maulana Bin Hj. Nimun dan Tante Yuliana Theressia yang telah membiayai kuliah saya di Universitas Pamulang.",
+  "Terima kasih kepada teman-teman semua atas dukungan sejauh ini, dan terima kasih spesial untuk Fanesya Efrillia yang selalu memberi semangat di segala kondisi dalam pembuatan website ini.",
 ];

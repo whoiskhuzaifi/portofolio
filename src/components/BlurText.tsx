@@ -20,10 +20,10 @@ interface WordSegment {
 
 export default function BlurText({
   text = "",
-  delay = 18,
+  delay = 22,
   className = "",
   direction = "bottom",
-  stepDuration = 0.28,
+  stepDuration = 0.36,
   animateOnMount = false,
 }: BlurTextProps) {
   const prefersReduced = useReducedMotion();
@@ -73,7 +73,7 @@ export default function BlurText({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.14 }
     );
 
     observer.observe(el);
@@ -86,7 +86,7 @@ export default function BlurText({
         {segments.map((segment, index) => (
           <span key={index}>
             {segment.isItalic ? (
-              <span className="font-serif italic text-[#38bdf8]">
+              <span className="font-serif italic text-sky-300">
                 {segment.word}
               </span>
             ) : (
@@ -104,19 +104,23 @@ export default function BlurText({
       {segments.map((segment, index) => (
         <motion.span
           key={index}
-          className="inline-block"
+          className="inline-block will-change-[transform,filter,opacity]"
           initial={{
-            filter: "blur(8px)",
+            filter: "blur(10px)",
             opacity: 0,
-            y: direction === "top" ? -14 : 14,
+            y: direction === "top" ? -16 : 16,
           }}
           animate={
             inView
-              ? { filter: "blur(0px)", opacity: 1, y: 0 }
+              ? {
+                  filter: ["blur(10px)", "blur(4px)", "blur(0px)"],
+                  opacity: [0, 0.6, 1],
+                  y: [direction === "top" ? -16 : 16, direction === "top" ? 3 : -3, 0],
+                }
               : {
-                  filter: "blur(8px)",
+                  filter: "blur(10px)",
                   opacity: 0,
-                  y: direction === "top" ? -14 : 14,
+                  y: direction === "top" ? -16 : 16,
                 }
           }
           transition={{
@@ -126,7 +130,7 @@ export default function BlurText({
           }}
         >
           {segment.isItalic ? (
-            <span className="font-serif italic text-[#e0f2fe] drop-shadow-[0_0_16px_rgba(56,189,248,0.48)]">
+            <span className="font-serif italic text-sky-200 drop-shadow-[0_0_14px_rgba(56,189,248,0.42)]">
               {segment.word}
             </span>
           ) : (

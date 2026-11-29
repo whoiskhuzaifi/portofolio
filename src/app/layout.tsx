@@ -1,24 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import {
-  JetBrains_Mono,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-  Syne,
-} from "next/font/google";
+import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/data/portfolio";
 
-const syne = Syne({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -38,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#2563EB",
+  themeColor: "#09090B",
   colorScheme: "dark",
   viewportFit: "cover",
 };
@@ -52,17 +40,14 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   keywords: [
     "Utsman Khuzaifi Abdillah",
-    "Personal Portfolio",
+    "Portofolio",
     "Universitas Pamulang",
     "PPKn",
-    "Pendidikan Pancasila dan Kewarganegaraan",
     "FKIP UNPAM",
-    "Technology Enthusiast",
-    "OLED Dark Mode Portfolio",
-    "Liquid Glass UI",
-    "Aurora UI",
+    "IT & Bug Hunting",
     "Next.js Portfolio",
-    "DaisyUI",
+    "Three.js",
+    "Interactive 3D Portfolio",
   ],
   authors: [{ name: SITE_CONFIG.owner, url: SITE_CONFIG.siteUrl }],
   creator: SITE_CONFIG.owner,
@@ -77,7 +62,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/assets/khuzaifi.png",
-        alt: "Utsman Khuzaifi Abdillah — Personal Portfolio",
+        alt: "Utsman Khuzaifi Abdillah — Portofolio",
       },
     ],
   },
@@ -120,16 +105,20 @@ const jsonLd = {
       url: SITE_CONFIG.siteUrl,
       image: `${SITE_CONFIG.siteUrl}/assets/khuzaifi.png`,
       description: SITE_CONFIG.description,
+      email: `mailto:${SITE_CONFIG.email}`,
       affiliation: {
         "@type": "CollegeOrUniversity",
-        name: "Universitas Pamulang",
+        name: SITE_CONFIG.university,
       },
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Jakarta",
+        addressLocality: "Jakarta Barat",
+        addressRegion: "DKI Jakarta",
         addressCountry: "ID",
       },
-      sameAs: SOCIAL_LINKS.map((s) => s.url),
+      sameAs: SOCIAL_LINKS.filter((s) => s.url.startsWith("http")).map(
+        (s) => s.url
+      ),
     },
     {
       "@type": "WebSite",
@@ -160,8 +149,8 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      data-theme="oled-aurora"
-      className={`${syne.variable} ${plusJakarta.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+      data-theme="midnight-aurora"
+      className={`${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <link
@@ -175,10 +164,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased selection:bg-primary selection:text-primary-content">
+      <body className="antialiased selection:bg-blue-600 selection:text-white">
         <a
           href="#main-content"
-          className="btn btn-primary btn-sm sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] rounded-full font-mono-tech text-xs uppercase"
+          className="btn btn-primary btn-sm sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] rounded-full text-xs"
         >
           Skip to main content
         </a>

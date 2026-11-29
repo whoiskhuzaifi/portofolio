@@ -2,35 +2,27 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-base-100 px-6 text-center text-base-content">
+    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#09090b] px-6 text-center text-white">
       <div
         aria-hidden="true"
-        className="aurora-grid pointer-events-none absolute inset-0 opacity-35"
+        className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[640px] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-600/25 via-blue-600/30 to-cyan-500/25 blur-[130px]"
       />
-      <div
-        aria-hidden="true"
-        className="aurora-blob-a pointer-events-none absolute -left-24 top-1/4 h-96 w-96 rounded-full bg-[#2563eb]/22 blur-[140px]"
-      />
-      <div
-        aria-hidden="true"
-        className="aurora-blob-b pointer-events-none absolute -right-24 bottom-1/4 h-96 w-96 rounded-full bg-[#06b6d4]/20 blur-[140px]"
-      />
-      <div className="liquid-glass-elevated relative z-10 max-w-lg rounded-3xl px-8 py-12 sm:px-12">
-        <span className="badge badge-soft badge-info rounded-full border border-accent/35 font-mono-tech text-[11px] tracking-[0.3em] uppercase">
-          ERROR // 404
+      <div className="relative z-10 max-w-md rounded-3xl border border-blue-500/30 bg-[#090d1a]/85 px-8 py-12 shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:px-10">
+        <span className="inline-flex rounded-full border border-blue-400/35 bg-blue-500/15 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.22em] text-sky-300 uppercase">
+          Error 404
         </span>
-        <h1 className="mt-5 font-display text-5xl font-extrabold tracking-tighter text-base-content sm:text-7xl">
-          SIGNAL <span className="ghost-aurora">LOST</span>
+        <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl">
+          Page Not Found
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-[#94a3b8] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
           Halaman yang kamu cari tidak ditemukan. Kembali ke beranda untuk
-          menjelajahi portfolio Utsman Khuzaifi Abdillah.
+          melihat portofolio Utsman Khuzaifi Abdillah.
         </p>
         <Link
           href="/"
-          className="btn liquid-glass-btn-primary mt-8 h-auto min-h-11 rounded-full px-8 py-3.5 font-mono-tech text-xs font-bold tracking-[0.22em] uppercase"
+          className="rb-btn-accent mt-8 inline-flex min-h-11 items-center justify-center rounded-full px-7 py-3 text-sm font-semibold"
         >
-          Back to Portfolio
+          Back to Portofolio
         </Link>
       </div>
     </main>

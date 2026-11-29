@@ -1,29 +1,30 @@
-# Utsman Khuzaifi Abdillah — Personal Portfolio
+# Utsman Khuzaifi Abdillah — Portofolio
 
-> Personal portfolio of Utsman Khuzaifi Abdillah, a PPKn student at Universitas Pamulang with an interest in technology, IT, and creative digital experiences.
+> Portofolio interaktif Utsman Khuzaifi Abdillah, mahasiswa Pendidikan Pancasila dan Kewarganegaraan (PPKn) di Universitas Pamulang dengan fokus eksplorasi IT, web development, dan bug hunting.
 
 ## Profile
 - Name: Utsman Khuzaifi Abdillah
+- Handle: @whoiskhuzaifi
 - Status: Mahasiswa
-- University: Universitas Pamulang
-- Faculty: Fakultas Keguruan dan Ilmu Pendidikan
+- University: Universitas Pamulang (FKIP)
 - Study Program: Pendidikan Pancasila dan Kewarganegaraan (PPKn)
-- Location: Jakarta, Indonesia
+- Location: Jakarta Barat, DKI Jakarta, Indonesia
+- Email: khuzaifiiiiganz@gmail.com
 
-## Areas of Exploration
-- Technology: Interest in information technology and digital developments.
-- IT & Cybersecurity: Interest in technology exploration and bug hunting while continuously developing foundational knowledge.
-- Religious Knowledge: Background and interest in religious studies.
+## Tools & Technologies
+- Visual Studio Code, Next.js, React, TypeScript, JavaScript, Tailwind CSS, Three.js, Framer Motion, GSAP, GitHub, Bug Hunting, Vercel
 
-## Selected Academic Projects
-- HCDT Interview — Pancasila: https://youtu.be/UiROZQNfxYE
-- Educational Animation — Pancasila: https://www.instagram.com/reel/DgUKVRUMnPa/
-- Educational Animation — Agama: https://www.instagram.com/reel/DgUJMN1Mkoe/
-- Educational Animation — Profesi Keguruan: https://www.instagram.com/reel/DgUHnu6MPxi/
+## Projects
+- HCDT Interview — Pancasila (YouTube): https://youtu.be/UiROZQNfxYE
+- Educational Animation — Pancasila (Instagram Reel): https://www.instagram.com/reel/DgUKVRUMnPa/
+- Educational Animation — Agama (Instagram Reel): https://www.instagram.com/reel/DgUJMN1Mkoe/
+- Educational Animation — Profesi Keguruan (Instagram Reel): https://www.instagram.com/reel/DgUHnu6MPxi/
+- Interactive 3D Portfolio (100% Built with AI Agent Antigravity): https://github.com/whoiskhuzaifi/portofolio
+- IT & Bug Hunting Learning Lab: https://github.com/whoiskhuzaifi
 
-## Public Social Links
+## Contact & Socials
+- GitHub: https://github.com/whoiskhuzaifi
 - Instagram: https://www.instagram.com/whoiskhuzaifi.js
-- Facebook: https://www.facebook.com/utsman.abdillah.3
 - X / Twitter: https://x.com/khuzaifi_zevie
 - Threads: https://www.threads.com/@whoiskhuzaifi.js
-- GitHub: https://github.com/whoiskhuzaifi
+- Email: khuzaifiiiiganz@gmail.com

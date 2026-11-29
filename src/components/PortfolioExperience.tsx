@@ -7,29 +7,27 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionConfig } from "framer-motion";
 
-import AuroraBackground from "./AuroraBackground";
 import Preloader from "./Preloader";
-import Cursor from "./Cursor";
-import ScrollProgress from "./ScrollProgress";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import About from "./About";
-import Education from "./Education";
-import Journey from "./Journey";
-import Skills from "./Skills";
-import Works from "./Works";
-import DevJournal from "./DevJournal";
-import Contact from "./Contact";
-import SpecialThanks from "./SpecialThanks";
+import ToolsSection from "./ToolsSection";
+import ProjectSection from "./ProjectSection";
+import ContactSection from "./ContactSection";
+import Footer from "./Footer";
+import MacOSDock from "./MacOSDock";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const AtmosphericCanvas = dynamic(() => import("./AtmosphericCanvas"), {
+const AuroraShader = dynamic(() => import("./AuroraShader"), {
   ssr: false,
 });
 
+const SECTION_IDS = ["home", "about", "project", "contact"] as const;
+
 export default function PortfolioExperience() {
   const [heroReady, setHeroReady] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("home");
   const lenisRef = useRef<Lenis | null>(null);
   const bottomBlurRef = useRef<HTMLDivElement | null>(null);
   const footerWrapRef = useRef<HTMLDivElement | null>(null);
@@ -38,20 +36,19 @@ export default function PortfolioExperience() {
     setHeroReady(true);
     window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 160);
+    }, 180);
   }, []);
 
+  // Frame-locked Lenis smooth scroll synced with GSAP ticker
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReduced) {
-      return;
-    }
+    if (prefersReduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.09,
       smoothWheel: true,
       wheelMultiplier: 1,
     });
@@ -77,7 +74,7 @@ export default function PortfolioExperience() {
 
     const refreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 450);
+    }, 400);
 
     return () => {
       window.clearTimeout(refreshTimer);
@@ -87,25 +84,43 @@ export default function PortfolioExperience() {
     };
   }, []);
 
+  // Active section ScrollSpy for Navbar and macOS Dock
+  useEffect(() => {
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -45% 0px",
+        threshold: [0.1, 0.35, 0.6],
+      }
+    );
+
+    for (const el of elements) observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const handleNavigate = useCallback((href: string) => {
     const target = document.querySelector(href);
     if (!target) return;
 
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target as HTMLElement, {
-        offset: 0,
-        duration: 1.15,
+        offset: -12,
+        duration: 1.1,
       });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
-    }
-  }, []);
-
-  const handleBackToTop = useCallback(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { duration: 1.25 });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, []);
 
@@ -119,54 +134,46 @@ export default function PortfolioExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Cinematic Boot Preloader */}
+      {/* 1. Fullscreen Preloader (0 -> 100) */}
       <Preloader onComplete={handlePreloaderComplete} />
 
-      {/* Persistent OLED Aurora Mesh + WebGL 3D Field + Cinema Overlays */}
-      <AuroraBackground />
-      <AtmosphericCanvas />
-      <div className="grain-overlay" aria-hidden="true" />
-      <div className="vignette-overlay" aria-hidden="true" />
-      <div ref={bottomBlurRef} className="bottom-blur" aria-hidden="true" />
+      <div className="relative min-h-dvh bg-[#09090b] text-white">
+        {/* Animated Top WebGL Aurora Shader (Electric Blue / Cyan / Indigo) */}
+        <AuroraShader />
 
-      {/* Optical Reticle Cursor & Top Aurora Progress Rail */}
-      <Cursor />
-      <ScrollProgress />
+        {/* Subtle Film Grain & Bottom Edge Depth */}
+        <div className="grain-overlay" aria-hidden="true" />
+        <div ref={bottomBlurRef} className="bottom-blur" aria-hidden="true" />
 
-      {/* Floating Liquid Glass Navbar + 5-Item Mobile Dock */}
-      <Navbar onNavigate={handleNavigate} />
+        {/* 2a. Transparent Sticky Navbar */}
+        <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 
-      {/* Main 9-Chapter Storytelling Architecture */}
-      <main id="main-content" className="relative z-10">
-        {/* 1. Hero Section */}
-        <Hero ready={heroReady} onNavigate={handleNavigate} />
+        {/* Main Portfolio Sections */}
+        <main id="main-content" className="relative z-10">
+          {/* 2b. Hero Section + Holographic 3D Tilt Profile Card */}
+          <Hero ready={heroReady} onNavigate={handleNavigate} />
 
-        {/* 2. About Me */}
-        <About onNavigate={handleNavigate} />
+          {/* 3. About Me + BlurText + CountUp + Interactive 3D Physics Lanyard */}
+          <About />
 
-        {/* 3. Academic Journey */}
-        <Education />
+          {/* 4. Tools & Technologies Grid */}
+          <ToolsSection />
 
-        {/* 4. My Journey in Technology */}
-        <Journey />
+          {/* 5. Project Section (React Bits ChromaGrid) */}
+          <ProjectSection onModalOpenChange={handleModalOpenChange} />
 
-        {/* 5. Skills & Interests */}
-        <Skills />
+          {/* 6. Contact Section (Dark Glass Contact Form — No Chat Room/Login) */}
+          <ContactSection />
+        </main>
 
-        {/* 6. Projects (with Liquid Glass Preview Modal) */}
-        <Works onModalOpenChange={handleModalOpenChange} />
-
-        {/* 7. Tech Stack & Built with AI */}
-        <DevJournal />
-
-        {/* 8. Contact */}
-        <Contact />
-
-        {/* 9. Special Thanks */}
+        {/* 7a. Minimal Footer + Special Thanks */}
         <div ref={footerWrapRef}>
-          <SpecialThanks onBackToTop={handleBackToTop} />
+          <Footer onNavigate={handleNavigate} />
         </div>
-      </main>
+
+        {/* 7b. macOS / React Bits Magnifying Quick-Nav Dock */}
+        <MacOSDock activeSection={activeSection} onNavigate={handleNavigate} />
+      </div>
     </MotionConfig>
   );
 }
