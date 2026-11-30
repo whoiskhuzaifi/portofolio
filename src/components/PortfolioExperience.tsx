@@ -7,7 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionConfig } from "framer-motion";
 
-import Preloader from "./Preloader";
+import SwarmPreloader from "./SwarmPreloader";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import About from "./About";
@@ -26,18 +26,66 @@ const AuroraShader = dynamic(() => import("./AuroraShader"), {
 const SECTION_IDS = ["home", "about", "project", "contact"] as const;
 
 export default function PortfolioExperience() {
+  const [swarmActive, setSwarmActive] = useState(true);
+  const [swarmRunId, setSwarmRunId] = useState(0);
   const [heroReady, setHeroReady] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const lenisRef = useRef<Lenis | null>(null);
   const bottomBlurRef = useRef<HTMLDivElement | null>(null);
   const footerWrapRef = useRef<HTMLDivElement | null>(null);
 
-  const handlePreloaderComplete = useCallback(() => {
+  const handleSwarmComplete = useCallback(() => {
+    setSwarmActive(false);
     setHeroReady(true);
+    lenisRef.current?.start();
     window.setTimeout(() => {
       ScrollTrigger.refresh();
     }, 180);
   }, []);
+
+  const handleReplaySwarm = useCallback(() => {
+    // Jump cleanly to top so above-the-fold DOM rects align 1:1 with the Swarm canvas
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+      lenisRef.current.stop();
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+    setActiveSection("home");
+    setHeroReady(false);
+    setSwarmRunId((prev) => prev + 1);
+    setSwarmActive(true);
+  }, []);
+
+  // Lock Lenis smooth scroll while Swarm Rebuild is actively drafting the viewport
+  useEffect(() => {
+    if (swarmActive) {
+      lenisRef.current?.stop();
+    } else {
+      lenisRef.current?.start();
+    }
+  }, [swarmActive]);
+
+  // Global Chrome-Extension shortcut: Alt + Shift + S replays Swarm Rebuild anytime
+  useEffect(() => {
+    const onGlobalKeyDown = (e: KeyboardEvent) => {
+      if (!e.altKey || !e.shiftKey || e.key.toLowerCase() !== "s") return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      e.preventDefault();
+      handleReplaySwarm();
+    };
+
+    window.addEventListener("keydown", onGlobalKeyDown);
+    return () => window.removeEventListener("keydown", onGlobalKeyDown);
+  }, [handleReplaySwarm]);
 
   // Frame-locked Lenis smooth scroll synced with GSAP ticker
   useEffect(() => {
@@ -53,6 +101,10 @@ export default function PortfolioExperience() {
       wheelMultiplier: 1,
     });
     lenisRef.current = lenis;
+
+    if (swarmActive) {
+      lenis.stop();
+    }
 
     lenis.on("scroll", () => {
       ScrollTrigger.update();
@@ -82,6 +134,7 @@ export default function PortfolioExperience() {
       lenis.destroy();
       gsap.ticker.remove(tick);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Active section ScrollSpy for Navbar and macOS Dock
@@ -134,10 +187,18 @@ export default function PortfolioExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* 1. Fullscreen Preloader (0 -> 100) */}
-      <Preloader onComplete={handlePreloaderComplete} />
+      <div
+        data-swarm-active={swarmActive ? "true" : "false"}
+        className="relative min-h-dvh bg-[#09090b] text-white"
+      >
+        {/* 1. Authentic Swarm Rebuild / CursorSwarm Intro (Boid Cursors + Real DOM Reconstruction) */}
+        <SwarmPreloader
+          key={swarmRunId}
+          active={swarmActive}
+          isReplay={swarmRunId > 0}
+          onComplete={handleSwarmComplete}
+        />
 
-      <div className="relative min-h-dvh bg-[#09090b] text-white">
         {/* Animated Top WebGL Aurora Shader (Electric Blue / Cyan / Indigo) */}
         <AuroraShader />
 
@@ -145,29 +206,36 @@ export default function PortfolioExperience() {
         <div className="grain-overlay" aria-hidden="true" />
         <div ref={bottomBlurRef} className="bottom-blur" aria-hidden="true" />
 
-        {/* 2a. Transparent Sticky Navbar */}
-        <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+        {/* 2a. Transparent Sticky Navbar (+ Swarm Replay Trigger) */}
+        <Navbar
+          activeSection={activeSection}
+          onNavigate={handleNavigate}
+          onReplaySwarm={handleReplaySwarm}
+        />
 
         {/* Main Portfolio Sections */}
         <main id="main-content" className="relative z-10">
           {/* 2b. Hero Section + Holographic 3D Tilt Profile Card */}
           <Hero ready={heroReady} onNavigate={handleNavigate} />
 
-          {/* 3. About Me + BlurText + CountUp + Interactive 3D Physics Lanyard */}
-          <About />
+          {/* Below-the-fold Sections (hidden until Swarm completes on tall displays) */}
+          <div data-swarm="below-fold">
+            {/* 3. About Me + BlurText + CountUp + Interactive 3D Physics Lanyard */}
+            <About />
 
-          {/* 4. Tools & Technologies Grid */}
-          <ToolsSection />
+            {/* 4. Tools & Technologies Grid */}
+            <ToolsSection />
 
-          {/* 5. Project Section (React Bits ChromaGrid) */}
-          <ProjectSection onModalOpenChange={handleModalOpenChange} />
+            {/* 5. Project Section (React Bits ChromaGrid) */}
+            <ProjectSection onModalOpenChange={handleModalOpenChange} />
 
-          {/* 6. Contact Section (Dark Glass Contact Form — No Chat Room/Login) */}
-          <ContactSection />
+            {/* 6. Contact Section (Dark Glass Contact Form — No Chat Room/Login) */}
+            <ContactSection />
+          </div>
         </main>
 
         {/* 7a. Minimal Footer + Special Thanks */}
-        <div ref={footerWrapRef}>
+        <div ref={footerWrapRef} data-swarm="below-fold-footer">
           <Footer onNavigate={handleNavigate} />
         </div>
 

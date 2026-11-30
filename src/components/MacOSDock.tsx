@@ -129,6 +129,7 @@ export default function MacOSDock({
 
   return (
     <nav
+      data-swarm="dock"
       aria-label="Quick Navigation Dock"
       onMouseMove={(e) => {
         mouseX.set(e.clientX);

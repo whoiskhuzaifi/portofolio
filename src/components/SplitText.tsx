@@ -10,6 +10,7 @@ interface SplitTextProps {
   highlightClassName?: string;
   ready?: boolean;
   delay?: number;
+  instant?: boolean;
 }
 
 export default function SplitText({
@@ -19,6 +20,7 @@ export default function SplitText({
   highlightClassName = "bg-gradient-to-r from-white via-sky-200 to-cyan-400 bg-clip-text text-transparent",
   ready = true,
   delay = 0.035,
+  instant = false,
 }: SplitTextProps) {
   const prefersReduced = useReducedMotion();
 
@@ -32,7 +34,7 @@ export default function SplitText({
     }));
   }, [text, highlightText]);
 
-  if (prefersReduced) {
+  if (prefersReduced || instant) {
     return (
       <h1 className={className}>
         {words.map((item, idx) => (
