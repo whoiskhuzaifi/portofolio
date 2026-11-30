@@ -22,7 +22,11 @@ export type ToolIconKey =
   | "gsap"
   | "github"
   | "security"
-  | "vercel";
+  | "vercel"
+  | "customrom"
+  | "rootandroid"
+  | "osint"
+  | "pentest";
 
 export interface ToolItem {
   id: string;
@@ -89,6 +93,7 @@ export const SITE_CONFIG = {
     portrait: "/assets/khuzaifi.png",
     unpamLogo: "/assets/unpam.jpeg",
     ppknLogo: "/assets/ppkn.jpeg",
+    bgm: "/assets/bgm.mp3",
   },
 } as const;
 
@@ -106,7 +111,7 @@ export const ABOUT_PARAGRAPHS: string[] = [
 ];
 
 export const ABOUT_STATS: AboutStat[] = [
-  { value: 5, suffix: "+", label: "Project Finished" },
+  { value: 7, suffix: "+", label: "Project Finished" },
   { value: 2, suffix: "+", label: "Years of Experience" },
 ];
 
@@ -197,6 +202,34 @@ export const TOOLS_LIST: ToolItem[] = [
     category: "Cloud Hosting",
     iconKey: "vercel",
     accentHex: "#CBD5E1",
+  },
+  {
+    id: "custom-rom",
+    name: "Custom ROM",
+    category: "Android Modding",
+    iconKey: "customrom",
+    accentHex: "#34D399",
+  },
+  {
+    id: "root-android",
+    name: "Root Android",
+    category: "System Privilege",
+    iconKey: "rootandroid",
+    accentHex: "#38BDF8",
+  },
+  {
+    id: "osint",
+    name: "OSINT",
+    category: "Cyber Intelligence",
+    iconKey: "osint",
+    accentHex: "#818CF8",
+  },
+  {
+    id: "pentest",
+    name: "Pentest",
+    category: "Security Testing",
+    iconKey: "pentest",
+    accentHex: "#22D3EE",
   },
 ];
 
@@ -318,6 +351,30 @@ export const PROJECTS_LIST: ProjectItem[] = [
     accentColor: "#6366F1",
     gradient:
       "linear-gradient(145deg, rgba(99, 102, 241, 0.28) 0%, rgba(9, 13, 28, 0.96) 65%)",
+  },
+  {
+    id: "hcdt-guru-hebat-pendidikan-bermartabat",
+    number: "07",
+    title: "Guru Hebat, Pendidikan Bermartabat",
+    subtitle: "HCDT Profesi Keguruan · Kelompok 1 (Ketua)",
+    category: "Educational Motion",
+    platform: "Instagram Reel",
+    description:
+      "Project HCDT Mata Kuliah Profesi Keguruan Kelompok 1 yang mengangkat pentingnya kompetensi profesional dan pedagogik guru berlandaskan nilai Pancasila.",
+    details:
+      "Menjadi guru bukan sekadar menyampaikan materi, tetapi juga membentuk karakter, mengembangkan potensi, dan menginspirasi generasi masa depan secara adaptif terhadap teknologi. Diproduksi bersama Kelompok 1 PPKn FKIP Universitas Pamulang: Utsman Khuzaifi Abdillah (Ketua Kelompok), Carissa Dara Puspita, Fanesya Efrillia, Muhamad Rivhan Al Khadary, Nova Adilla Chandra Wijaya, dan Sarah Tajkhiatuzzahro.",
+    techStack: [
+      "Instagram Reel",
+      "HCDT Profesi Keguruan",
+      "Kelompok 1",
+      "PPKn UNPAM",
+    ],
+    url: "https://www.instagram.com/reel/DgWbGWxhcdy/",
+    ctaLabel: "Open Instagram Reel",
+    emblemUrl: "/assets/ppkn.jpeg",
+    accentColor: "#0EA5E9",
+    gradient:
+      "linear-gradient(145deg, rgba(14, 165, 233, 0.28) 0%, rgba(9, 13, 28, 0.96) 65%)",
   },
 ];
 

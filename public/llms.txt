@@ -12,7 +12,7 @@
 - Email: khuzaifiiiiganz@gmail.com
 
 ## Tools & Technologies
-- Visual Studio Code, Next.js, React, TypeScript, JavaScript, Tailwind CSS, Three.js, Framer Motion, GSAP, GitHub, Bug Hunting, Vercel
+- Visual Studio Code, Next.js, React, TypeScript, JavaScript, Tailwind CSS, Three.js, Framer Motion, GSAP, GitHub, Bug Hunting, Vercel, Custom ROM, Root Android, OSINT, Pentest
 
 ## Projects
 - HCDT Interview — Pancasila (YouTube): https://youtu.be/UiROZQNfxYE
@@ -21,6 +21,7 @@
 - Educational Animation — Profesi Keguruan (Instagram Reel): https://www.instagram.com/reel/DgUHnu6MPxi/
 - Interactive 3D Portfolio (100% Built with AI Agent Antigravity): https://github.com/whoiskhuzaifi/portofolio
 - IT & Bug Hunting Learning Lab: https://github.com/whoiskhuzaifi
+- Guru Hebat, Pendidikan Bermartabat — HCDT Profesi Keguruan Kelompok 1 (Instagram Reel): https://www.instagram.com/reel/DgWbGWxhcdy/
 
 ## Contact & Socials
 - GitHub: https://github.com/whoiskhuzaifi

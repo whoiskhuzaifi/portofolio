@@ -71,11 +71,8 @@ export default function ProjectSection({
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         {/* Centered Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        <div
+          data-swarm="project-heading"
           className="mx-auto mb-12 max-w-2xl text-center sm:mb-14"
         >
           <h2
@@ -89,7 +86,7 @@ export default function ProjectSection({
             eksplorasi pengembangan website modern — arahkan kursor untuk
             menyorot setiap project.
           </p>
-        </motion.div>
+        </div>
 
         {/* React Bits ChromaGrid */}
         <ChromaGrid items={PROJECTS_LIST} onSelect={openModal} />

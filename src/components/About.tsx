@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
 import {
   ABOUT_PARAGRAPHS,
   ABOUT_STATS,
@@ -33,11 +32,8 @@ export default function About() {
       className="relative py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        <div
+          data-swarm="about-shell"
           className="relative overflow-hidden rounded-3xl border border-blue-500/40 bg-[#070b16]/90 shadow-[0_0_70px_-18px_rgba(37,99,235,0.42),0_0_32px_-8px_rgba(99,102,241,0.28)] backdrop-blur-xl"
         >
           {/* Subtle top specular line & inner ambient aurora */}
@@ -60,13 +56,14 @@ export default function About() {
               <div>
                 <h2
                   id="about-heading"
-                  className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+                  data-swarm="about-heading"
+                  className="inline-block text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
                 >
                   About Me
                 </h2>
 
                 {/* Authentic BlurText Reveal Paragraphs */}
-                <div className="mt-6 space-y-4">
+                <div data-swarm="about-body" className="mt-6 space-y-4">
                   {ABOUT_PARAGRAPHS.map((paragraph, idx) => (
                     <BlurText
                       key={idx}
@@ -79,7 +76,10 @@ export default function About() {
                 </div>
 
                 {/* Compact Authentic Campus Emblems */}
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div
+                  data-swarm="about-badges"
+                  className="mt-7 flex flex-wrap items-center gap-3"
+                >
                   <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-zinc-900/75 px-3.5 py-1.5">
                     <img
                       src={SITE_CONFIG.assets.unpamLogo}
@@ -104,7 +104,10 @@ export default function About() {
               </div>
 
               {/* CountUp Stats + Tagline */}
-              <div className="mt-10 border-t border-white/[0.08] pt-8">
+              <div
+                data-swarm="about-stats"
+                className="mt-10 border-t border-white/[0.08] pt-8"
+              >
                 <div className="flex flex-wrap items-center gap-10 sm:gap-14">
                   {ABOUT_STATS.map((stat) => (
                     <div key={stat.label}>
@@ -132,11 +135,14 @@ export default function About() {
             </div>
 
             {/* Right Column: Interactive 3D Physics Lanyard ID Card */}
-            <div className="relative flex flex-col items-center justify-center border-t border-white/[0.08] bg-gradient-to-b from-blue-950/20 via-[#050814]/40 to-indigo-950/20 lg:col-span-5 lg:border-t-0">
+            <div
+              data-swarm="about-lanyard"
+              className="relative flex flex-col items-center justify-center border-t border-white/[0.08] bg-gradient-to-b from-blue-950/20 via-[#050814]/40 to-indigo-950/20 lg:col-span-5 lg:border-t-0"
+            >
               <Lanyard3D />
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -248,15 +248,32 @@ html::-webkit-scrollbar-thumb {
   animation: swarm-element-lock 0.28s var(--motion-ease-expo) both;
 }
 
-[data-swarm-active="true"] [data-swarm="hero-card"][data-swarm-revealed="true"] {
-  visibility: visible;
-  opacity: 1;
-  animation: none;
+[data-swarm-active="true"] [data-swarm][data-swarm-wiping="true"] {
+  visibility: visible !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+/* ── Background Music Equalizer Bars ── */
+@keyframes bgm-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.bgm-eq-bar {
+  transform-origin: bottom;
+  animation: bgm-eq-bar 0.85s ease-in-out infinite;
 }
 
 /* ── Reduced Motion Support ── */
 @media (prefers-reduced-motion: reduce) {
-  .preloader-aurora {
+  .preloader-aurora,
+  .bgm-eq-bar {
     animation: none !important;
   }
 

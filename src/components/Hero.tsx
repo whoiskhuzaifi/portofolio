@@ -20,7 +20,10 @@ export default function Hero({ ready, onNavigate }: HeroProps) {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Quote Pill, SplitText Heading, Bio & Action Buttons */}
-          <div className="flex flex-col items-start lg:col-span-7">
+          <div
+            data-scroll-hero-left
+            className="flex flex-col items-start lg:col-span-7"
+          >
             {/* Pill Badge with Mini Avatar + Short Quote */}
             <div
               data-swarm="hero-quote"
@@ -86,7 +89,10 @@ export default function Hero({ ready, onNavigate }: HeroProps) {
           </div>
 
           {/* Right Column: Holographic 3D Tilt Profile Card (Swarm drag + pen stroke + image wipe) */}
-          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+          <div
+            data-scroll-hero-right
+            className="flex justify-center lg:col-span-5 lg:justify-end"
+          >
             <div
               data-swarm="hero-card"
               className="w-full max-w-[350px] rounded-[28px] sm:max-w-[380px]"

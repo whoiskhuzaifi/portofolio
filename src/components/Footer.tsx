@@ -99,7 +99,11 @@ export default function Footer({ onNavigate }: FooterProps) {
     <footer className="relative z-10 mt-8 border-t border-white/[0.08] bg-[#060810]/80 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-6 pb-28 pt-12 sm:px-10 sm:pb-14 lg:px-12">
         {/* Authentic Gratitude Strip from Profile.md */}
-        <div className="mb-10 rounded-2xl border border-blue-500/20 bg-zinc-900/45 p-5 sm:p-6">
+        <div
+          id="special-thanks"
+          data-swarm="thanks-box"
+          className="mb-10 rounded-2xl border border-blue-500/20 bg-zinc-900/45 p-5 sm:p-6"
+        >
           <div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wider text-sky-300 uppercase">
             <Heart
               className="h-3.5 w-3.5 fill-sky-400 text-sky-400"
@@ -109,13 +113,18 @@ export default function Footer({ onNavigate }: FooterProps) {
           </div>
           <div className="grid grid-cols-1 gap-2.5 text-xs leading-relaxed text-zinc-400 sm:grid-cols-2 sm:gap-x-8">
             {SPECIAL_THANKS_LINES.map((line, i) => (
-              <p key={i}>{line}</p>
+              <p key={i} data-scroll-thanks-line>
+                {line}
+              </p>
             ))}
           </div>
         </div>
 
         {/* Minimal React Bits Footer Bar (Left Brand, Center Socials, Right Reserve for Dock) */}
-        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row sm:pr-56">
+        <div
+          data-swarm="footer-bar"
+          className="flex flex-col items-center justify-between gap-6 sm:flex-row sm:pr-56"
+        >
           {/* Left: Portofolio Brand */}
           <div className="text-center sm:text-left">
             <a

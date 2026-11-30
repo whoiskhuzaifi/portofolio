@@ -8,6 +8,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionConfig } from "framer-motion";
 
 import SwarmPreloader from "./SwarmPreloader";
+import ScrollSwarmCompanion from "./ScrollSwarmCompanion";
+import BackgroundMusicPlayer from "./BackgroundMusicPlayer";
+import FallingLeavesCanvas from "./FallingLeavesCanvas";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import About from "./About";
@@ -28,23 +31,33 @@ const SECTION_IDS = ["home", "about", "project", "contact"] as const;
 export default function PortfolioExperience() {
   const [swarmActive, setSwarmActive] = useState(true);
   const [swarmRunId, setSwarmRunId] = useState(0);
+  const [hasCompletedInitialSwarm, setHasCompletedInitialSwarm] =
+    useState(false);
   const [heroReady, setHeroReady] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const bottomBlurRef = useRef<HTMLDivElement | null>(null);
   const footerWrapRef = useRef<HTMLDivElement | null>(null);
 
   const handleSwarmComplete = useCallback(() => {
+    // Guarantee landing cleanly at tampilan awal (top Hero) after Tour finishes or skips
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+      lenisRef.current.start();
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+    setActiveSection("home");
     setSwarmActive(false);
     setHeroReady(true);
-    lenisRef.current?.start();
+    setHasCompletedInitialSwarm(true);
     window.setTimeout(() => {
       ScrollTrigger.refresh();
     }, 180);
   }, []);
 
   const handleReplaySwarm = useCallback(() => {
-    // Jump cleanly to top so above-the-fold DOM rects align 1:1 with the Swarm canvas
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
       lenisRef.current.stop();
@@ -57,7 +70,7 @@ export default function PortfolioExperience() {
     setSwarmActive(true);
   }, []);
 
-  // Lock Lenis smooth scroll while Swarm Rebuild is actively drafting the viewport
+  // Lock Lenis smooth scroll while Swarm Rebuild Tour is actively driving scroll
   useEffect(() => {
     if (swarmActive) {
       lenisRef.current?.stop();
@@ -137,7 +150,306 @@ export default function PortfolioExperience() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Active section ScrollSpy for Navbar and macOS Dock
+  // Cinematic GSAP ScrollTrigger Choreography (activates cleanly after Swarm Tour finishes)
+  useEffect(() => {
+    if (!heroReady || swarmActive || !rootRef.current) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      // 1. Hero Scrubbed Depth Parallax (Hero parts smoothly as you scroll down)
+      gsap.fromTo(
+        "[data-scroll-hero-left]",
+        { y: 0, opacity: 1 },
+        {
+          y: -48,
+          opacity: 0.28,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#home",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        "[data-scroll-hero-right]",
+        { y: 0, scale: 1 },
+        {
+          y: -82,
+          scale: 0.95,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#home",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        }
+      );
+
+      // 2. About Me Container Reveal + 3D Lanyard Scrubbed Float Parallax
+      gsap.fromTo(
+        '[data-swarm="about-shell"]',
+        { y: 54, scale: 0.97, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top 84%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '[data-swarm="about-badges"], [data-swarm="about-stats"]',
+        { y: 26, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top 72%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '[data-swarm="about-lanyard"]',
+        { y: 28 },
+        {
+          y: -28,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.8,
+          },
+        }
+      );
+
+      // 3. Tools & Technologies Unblur Heading + Diagonal Stagger Wave
+      gsap.fromTo(
+        '[data-swarm="tools-heading"]',
+        { y: 34, opacity: 0, filter: "blur(6px)" },
+        {
+          y: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 0.72,
+          ease: "power3.out",
+          clearProps: "filter",
+          scrollTrigger: {
+            trigger: "#tools",
+            start: "top 86%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      const toolCards = gsap.utils.toArray<HTMLElement>('[data-swarm^="tool-"]');
+      if (toolCards.length > 0) {
+        gsap.fromTo(
+          toolCards,
+          { y: 36, scale: 0.94, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.56,
+            stagger: { amount: 0.44, from: "start" },
+            ease: "power3.out",
+            onComplete: () => {
+              gsap.set(toolCards, { clearProps: "transform" });
+            },
+            scrollTrigger: {
+              trigger: "#tools",
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      // 4. Projects Heading + 3D Staggered ChromaGrid Lift
+      gsap.fromTo(
+        '[data-swarm="project-heading"]',
+        { y: 34, opacity: 0, filter: "blur(6px)" },
+        {
+          y: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 0.72,
+          ease: "power3.out",
+          clearProps: "filter",
+          scrollTrigger: {
+            trigger: "#project",
+            start: "top 86%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      const projectCards = gsap.utils.toArray<HTMLElement>(
+        '[data-swarm^="project-"]:not([data-swarm="project-heading"])'
+      );
+      if (projectCards.length > 0) {
+        gsap.fromTo(
+          projectCards,
+          { y: 58, scale: 0.95, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.74,
+            stagger: 0.1,
+            ease: "power3.out",
+            onComplete: () => {
+              gsap.set(projectCards, { clearProps: "transform" });
+            },
+            scrollTrigger: {
+              trigger: "#project",
+              start: "top 78%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      // 5. Contact Console Symmetrical Opposing Slide-In
+      gsap.fromTo(
+        '[data-swarm="contact-heading"]',
+        { y: 30, opacity: 0, filter: "blur(6px)" },
+        {
+          y: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 0.7,
+          ease: "power3.out",
+          clearProps: "filter",
+          scrollTrigger: {
+            trigger: "#contact",
+            start: "top 86%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '[data-swarm="contact-info"]',
+        { x: -34, y: 18, opacity: 0 },
+        {
+          x: 0,
+          y: 0,
+          opacity: 1,
+          duration: 0.78,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "#contact",
+            start: "top 78%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '[data-swarm="contact-form"]',
+        { x: 34, y: 18, opacity: 0 },
+        {
+          x: 0,
+          y: 0,
+          opacity: 1,
+          duration: 0.78,
+          delay: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "#contact",
+            start: "top 78%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // 6. Special Thanks Emotional Reveal + Footer Settle
+      gsap.fromTo(
+        '[data-swarm="thanks-box"]',
+        { y: 42, scale: 0.97, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.82,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "#special-thanks",
+            start: "top 92%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      const thanksLines = gsap.utils.toArray<HTMLElement>(
+        "[data-scroll-thanks-line]"
+      );
+      if (thanksLines.length > 0) {
+        gsap.fromTo(
+          thanksLines,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.62,
+            stagger: 0.08,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#special-thanks",
+              start: "top 90%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      gsap.fromTo(
+        '[data-swarm="footer-bar"]',
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: '[data-swarm="footer-bar"]',
+            start: "top 96%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    }, rootRef);
+
+    ScrollTrigger.refresh();
+
+    return () => {
+      ctx.revert();
+    };
+  }, [heroReady, swarmActive]);
+
+  // Active section ScrollSpy for Navbar, macOS Dock & Scroll Swarm Telemetry
   useEffect(() => {
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
@@ -188,10 +500,11 @@ export default function PortfolioExperience() {
   return (
     <MotionConfig reducedMotion="user">
       <div
+        ref={rootRef}
         data-swarm-active={swarmActive ? "true" : "false"}
         className="relative min-h-dvh bg-[#09090b] text-white"
       >
-        {/* 1. Authentic Swarm Rebuild / CursorSwarm Intro (Boid Cursors + Real DOM Reconstruction) */}
+        {/* 1. Full-Page Swarm Rebuild Tour (Hero -> Special Thanks -> Return to Top) */}
         <SwarmPreloader
           key={swarmRunId}
           active={swarmActive}
@@ -199,8 +512,17 @@ export default function PortfolioExperience() {
           onComplete={handleSwarmComplete}
         />
 
+        {/* 1b. Interactive Scroll-Chasing Swarm Cursors + Top Neon Progress Beam */}
+        <ScrollSwarmCompanion
+          enabled={heroReady && !swarmActive}
+          activeSection={activeSection}
+        />
+
         {/* Animated Top WebGL Aurora Shader (Electric Blue / Cyan / Indigo) */}
         <AuroraShader />
+
+        {/* Atmospheric Falling Leaves Background Layer */}
+        <FallingLeavesCanvas />
 
         {/* Subtle Film Grain & Bottom Edge Depth */}
         <div className="grain-overlay" aria-hidden="true" />
@@ -218,28 +540,31 @@ export default function PortfolioExperience() {
           {/* 2b. Hero Section + Holographic 3D Tilt Profile Card */}
           <Hero ready={heroReady} onNavigate={handleNavigate} />
 
-          {/* Below-the-fold Sections (hidden until Swarm completes on tall displays) */}
-          <div data-swarm="below-fold">
-            {/* 3. About Me + BlurText + CountUp + Interactive 3D Physics Lanyard */}
-            <About />
+          {/* 3. About Me + BlurText + CountUp + Interactive 3D Physics Lanyard */}
+          <About />
 
-            {/* 4. Tools & Technologies Grid */}
-            <ToolsSection />
+          {/* 4. Tools & Technologies Grid */}
+          <ToolsSection />
 
-            {/* 5. Project Section (React Bits ChromaGrid) */}
-            <ProjectSection onModalOpenChange={handleModalOpenChange} />
+          {/* 5. Project Section (React Bits ChromaGrid) */}
+          <ProjectSection onModalOpenChange={handleModalOpenChange} />
 
-            {/* 6. Contact Section (Dark Glass Contact Form — No Chat Room/Login) */}
-            <ContactSection />
-          </div>
+          {/* 6. Contact Section (Dark Glass Contact Form — No Chat Room/Login) */}
+          <ContactSection />
         </main>
 
         {/* 7a. Minimal Footer + Special Thanks */}
-        <div ref={footerWrapRef} data-swarm="below-fold-footer">
+        <div ref={footerWrapRef}>
           <Footer onNavigate={handleNavigate} />
         </div>
 
-        {/* 7b. macOS / React Bits Magnifying Quick-Nav Dock */}
+        {/* 7b. Floating Background Music Mini-Player (auto-starts after first Swarm Tour) */}
+        <BackgroundMusicPlayer
+          readyToPlay={hasCompletedInitialSwarm}
+          swarmActive={swarmActive}
+        />
+
+        {/* 7c. macOS / React Bits Magnifying Quick-Nav Dock */}
         <MacOSDock activeSection={activeSection} onNavigate={handleNavigate} />
       </div>
     </MotionConfig>

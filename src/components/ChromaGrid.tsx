@@ -195,9 +195,10 @@ export default function ChromaGrid({ items, onSelect }: ChromaGridProps) {
     >
       {/* 3-Column ChromaGrid Cards */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((project) => (
+        {items.map((project, idx) => (
           <article
             key={project.id}
+            data-swarm={`project-${idx}`}
             style={{
               background: project.gradient,
               borderColor: `${project.accentColor}66`,

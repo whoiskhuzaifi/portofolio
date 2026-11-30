@@ -111,11 +111,8 @@ export default function ContactSection() {
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 sm:px-10 lg:px-12">
         {/* Centered Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <div
+          data-swarm="contact-heading"
           className="mx-auto mb-12 max-w-xl text-center"
         >
           <h2
@@ -128,16 +125,13 @@ export default function ContactSection() {
             Punya pertanyaan, ide kolaborasi, atau sekadar ingin berdiskusi
             tentang teknologi? Kirim pesan langsung melalui form di bawah.
           </p>
-        </motion.div>
+        </div>
 
         {/* 2-Column Dark Glass Layout: Contact Details + Contact Form */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left: Direct Contact Info Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          <div
+            data-swarm="contact-info"
             className="flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-900/60 p-6 backdrop-blur-xl sm:p-7 lg:col-span-5"
           >
             <div>
@@ -245,14 +239,11 @@ export default function ContactSection() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right: Clean Dark Glass Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          <div
+            data-swarm="contact-form"
             className="relative overflow-hidden rounded-2xl border border-blue-500/30 bg-[#080c18]/85 p-6 shadow-[0_0_55px_-18px_rgba(37,99,235,0.35)] backdrop-blur-xl sm:p-8 lg:col-span-7"
           >
             <span
@@ -436,7 +427,7 @@ export default function ContactSection() {
                 </motion.form>
               )}
             </AnimatePresence>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
