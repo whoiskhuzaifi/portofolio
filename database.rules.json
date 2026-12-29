@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "jejak_live_chat": {
+      ".read": true,
+      "$msgId": {
+        ".write": true,
+        ".validate": "newData.hasChildren(['id', 'name', 'message', 'createdAt', 'ts']) && newData.child('name').isString() && newData.child('name').val().length <= 80 && newData.child('message').isString() && newData.child('message').val().length <= 600"
+      }
+    }
+  }
+}
